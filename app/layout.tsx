@@ -1,45 +1,31 @@
-import type { Metadata, Viewport } from "next";
-import { Hanken_Grotesk, Host_Grotesk } from "next/font/google";
+import type { Metadata } from "next";
 import { ColorSchemeScript, mantineHtmlProps } from "@mantine/core";
-import "@mantine/core/styles.css";
-import "@mantine/nprogress/styles.css";
-import "./globals.css";
-import "./styles/shell.css";
-import "./styles/home.css";
-import "./styles/pages.css";
-import "./styles/monitor.css";
-import { MantineRoot } from "@/components/providers/MantineRoot";
-import { SiteFrame } from "@/components/shell/SiteFrame";
+import { Inter, Outfit } from "next/font/google";
 import { brand } from "@/content/site";
+import { MantineRoot } from "@/components/providers/MantineRoot";
+import "./globals.css";
 
-const display = Host_Grotesk({
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
-  variable: "--font-display",
-  display: "swap",
+  weight: ["400", "500", "600", "700"],
 });
 
-const text = Hanken_Grotesk({
+const outfit = Outfit({
+  variable: "--font-outfit",
   subsets: ["latin"],
-  variable: "--font-text",
-  display: "swap",
+  weight: ["500", "600", "700", "800"],
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://geotekwater.com"),
-  title: {
-    default: brand.title,
-    template: "%s | Geotek",
-  },
+  title: brand.title,
   description: brand.description,
-  openGraph: {
-    title: brand.title,
-    description: brand.description,
-    siteName: brand.name,
-  },
 };
 
-export const viewport: Viewport = {
-  themeColor: "#050e1a",
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover" as const,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -47,15 +33,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       {...mantineHtmlProps}
-      className={`${display.variable} ${text.variable}`}
+      className={`${inter.variable} ${outfit.variable} h-full antialiased`}
     >
       <head>
         <ColorSchemeScript forceColorScheme="light" />
       </head>
-      <body>
-        <MantineRoot>
-          <SiteFrame>{children}</SiteFrame>
-        </MantineRoot>
+      <body className="flex min-h-full flex-col bg-background text-foreground">
+        <MantineRoot>{children}</MantineRoot>
       </body>
     </html>
   );

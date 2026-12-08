@@ -1,131 +1,42 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { useMotionAllowed } from "@/components/motion/useMotionAllowed";
-import type { SceneTarget } from "@/components/scenes/HeroScene";
-import { HeroSceneSlot } from "@/components/scenes/SceneSlots";
+import { home } from "@/content/site";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { actions, home } from "@/content/site";
-
-const { hero } = home;
-const CYCLE_MS = 5600;
+import { Container } from "@/components/ui/Container";
+import { HeroBackground } from "@/components/home/HeroBackground";
 
 export function Hero() {
-  const section = useRef<HTMLElement>(null);
-  const card = useRef<HTMLDivElement>(null);
-  const [target, setTarget] = useState<SceneTarget | null>(null);
-  const [index, setIndex] = useState(0);
-  const [cycling, setCycling] = useState(true);
-  const allowed = useMotionAllowed();
-  const decision = hero.decisions[index];
-
-  // Tell the scene where the card sits, so the signal lines end on it.
-  useEffect(() => {
-    const sectionElement = section.current;
-    const cardElement = card.current;
-    if (!sectionElement || !cardElement) return;
-
-    const measure = () => {
-      const frame = sectionElement.getBoundingClientRect();
-      const box = cardElement.getBoundingClientRect();
-      if (!frame.width || !frame.height) return;
-      setTarget({
-        x: ((box.left + box.width / 2 - frame.left) / frame.width) * 2 - 1,
-        y: -(((box.bottom - frame.top) / frame.height) * 2 - 1),
-      });
-    };
-
-    const observer = new ResizeObserver(measure);
-    observer.observe(sectionElement);
-    observer.observe(cardElement);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (!allowed || !cycling) return;
-    const timer = window.setInterval(
-      () => setIndex((current) => (current + 1) % hero.decisions.length),
-      CYCLE_MS,
-    );
-    return () => window.clearInterval(timer);
-  }, [allowed, cycling]);
-
   return (
-    <section ref={section} className="hero band--ink">
-      <HeroSceneSlot active={index} target={target} />
-      <div className="hero__shade" aria-hidden="true" />
+    <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-[oklch(19.956%_0.039315_228.96)]">
+      <HeroBackground />
 
-      <div className="wrap hero__grid">
-        <div className="hero__text">
-          <p className="eyebrow">{hero.eyebrow}</p>
-          <h1>
-            {hero.headline.map((line) => (
-              <span key={line} className="hero__line">
-                {line}{" "}
-              </span>
-            ))}
-          </h1>
-          <p className="lede">{hero.lede}</p>
-          <div className="actions">
-            <ButtonLink href={actions.demo.href} size="lg">
-              {actions.demo.label}
-            </ButtonLink>
-            <ButtonLink href={actions.monitor.href} size="lg" variant="ghost">
-              {actions.monitor.label}
-            </ButtonLink>
-          </div>
+      <Container className="relative z-10 pt-24 pb-14 sm:pt-28 sm:pb-20">
+        <h1 className="mt-4 max-w-4xl text-balance font-display text-[clamp(2.25rem,8vw,4.5rem)] font-bold leading-[1.02] tracking-[-0.02em] text-[oklch(98.5636%_0.005024_228.817)] sm:mt-6 sm:text-6xl md:text-7xl">
+          {home.hero.headline}
+        </h1>
+        <p className="mt-5 max-w-2xl text-base leading-relaxed text-[oklch(98.5636%_0.005024_228.817)]/90 sm:mt-6 sm:text-lg">
+          {home.hero.subhead}
+        </p>
+        <div className="mt-7 sm:mt-8">
+          <ButtonLink
+            href={home.hero.cta.href}
+            variant="hero"
+            arrow
+            className="border-transparent bg-white text-[oklch(19.956%_0.039315_228.96)] hover:bg-white/90 hover:text-[oklch(19.956%_0.039315_228.96)]"
+          >
+            {home.hero.cta.label}
+          </ButtonLink>
         </div>
 
-        <div className="hero__card">
-          <div ref={card} className="decision">
-            <div className="decision__top">
-              <span className="tag tag--ink">{hero.cardLabel}</span>
-              <span className="decision__count">
-                {index + 1} / {hero.decisions.length}
-              </span>
+        <div className="mt-10 flex max-w-3xl flex-wrap gap-x-8 gap-y-4 border-t border-white/20 pt-5 text-[oklch(98.5636%_0.005024_228.817)] sm:mt-16 sm:gap-x-14 sm:gap-y-5 sm:pt-6">
+          {home.hero.stats.map((stat) => (
+            <div key={stat.label} className="min-w-0">
+              <p className="font-display text-2xl font-bold sm:text-3xl">{stat.value}</p>
+              <p className="mt-1 text-[11px] font-medium uppercase tracking-[0.14em] opacity-75">
+                {stat.label}
+              </p>
             </div>
-
-            <div className="decision__body">
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.div
-                  key={decision.id}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: allowed ? 0.32 : 0 }}
-                >
-                  <p className="decision__agent">
-                    {decision.agent}
-                    <span>{decision.source}</span>
-                  </p>
-                  <p className={`status status--${decision.tone}`}>{decision.status}</p>
-                  <p className="decision__line">{decision.line}</p>
-                  <p className="decision__outcome">{decision.outcome}</p>
-                </motion.div>
-              </AnimatePresence>
-            </div>
-
-            <div className="decision__pager" role="group" aria-label="Example reports">
-              {hero.decisions.map((item, position) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  className="decision__dot"
-                  aria-label={`Show example ${position + 1} of ${hero.decisions.length}: ${item.agent}, ${item.status}`}
-                  aria-pressed={position === index}
-                  onClick={() => {
-                    setIndex(position);
-                    setCycling(false);
-                  }}
-                />
-              ))}
-            </div>
-            <span className="decision__port" aria-hidden="true" />
-          </div>
-          <p className="hero__note">{hero.cardNote}</p>
+          ))}
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

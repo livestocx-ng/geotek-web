@@ -1,27 +1,24 @@
+import { Applications } from "@/components/home/Applications";
+import { Benefits } from "@/components/home/Benefits";
 import { Hero } from "@/components/home/Hero";
-import {
-  AgentsSection,
-  AudienceSplit,
-  Capabilities,
-  MonitorPreview,
-  ProofStrip,
-  Testimonials,
-} from "@/components/home/sections";
-import { StatsBand } from "@/components/home/StatsBand";
-import { ClosingCta } from "@/components/ui/ClosingCta";
+import { Intro } from "@/components/home/Intro";
+import { Mission } from "@/components/home/Mission";
+import { SetupCta } from "@/components/home/SetupCta";
+import { Sponsors } from "@/components/home/Sponsors";
+import { Steps } from "@/components/home/Steps";
+import { SiteFrame } from "@/components/shell/SiteFrame";
 
 export default function HomePage() {
   return (
-    <>
+    <SiteFrame onHero>
       <Hero />
-      <AudienceSplit />
-      <ProofStrip />
-      <AgentsSection />
-      <Capabilities />
-      <StatsBand />
-      <MonitorPreview />
-      <Testimonials />
-      <ClosingCta />
-    </>
+      <Sponsors />
+      <Intro />
+      <Steps />
+      <Applications />
+      <Benefits />
+      <SetupCta />
+      <Mission />
+    </SiteFrame>
   );
 }

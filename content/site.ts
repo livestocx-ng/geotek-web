@@ -1,875 +1,723 @@
-/**
- * Every line of copy on the site. Pages render this module and write no copy of their own.
- *
- * What the agents do is taken from geotek-infra: the motorized and hand-pump report
- * handlers, SURVEY_AI_MODEL_CARD.md, and python/models/MODEL_CARD.md.
- * Anything marked `example` or `sample` is illustrative and is labelled as such on the page.
- */
+/** Geotek Monitor content from Klarna + Rockefeller applications. JM UI shell preserved. */
 
 export const dashboardUrl = "https://dashboard.geotekwater.com";
-export const dashboardHost = "dashboard.geotekwater.com";
+export const documentaryUrl = "https://www.youtube.com/watch?v=RmqrTZ-xEsQ";
 
 export const brand = {
   name: "Geotek",
-  title: "Geotek | AI that knows where water is, and when it stops",
+  legalName: "Geotek Water Solutions Ltd",
+  tagline: "Climate-resilient water",
+  title: "Geotek | AI Groundwater & Water Infrastructure",
   description:
-    "Geotek builds AI agents for water. They report on monitored pumps every eight hours and turn groundwater surveys into drill decisions. The Geotek Monitor shows the national picture.",
-  copyright: "© 2026 Geotek",
+    "Geotek builds AI-powered systems for groundwater exploration and water infrastructure monitoring, securing climate-resilient water access for underserved communities.",
+  copyright: "© 2026 Geotek Water Solutions Ltd",
 } as const;
 
-export const nav = [
-  { href: "/agents", label: "Agents" },
-  { href: "/survey", label: "Survey" },
-  { href: "/monitor", label: "Monitor" },
-  { href: "/company", label: "Company" },
+export const nav = {
+  primary: [
+    {
+      label: "Applications",
+      href: "/applications/groundwater-exploration",
+      children: [
+        {
+          label: "Groundwater exploration",
+          href: "/applications/groundwater-exploration",
+        },
+        {
+          label: "Infrastructure monitoring",
+          href: "/applications/infrastructure-monitoring",
+        },
+        {
+          label: "Community and governance",
+          href: "/applications/community-governance",
+        },
+      ],
+    },
+    // {
+    //   label: "Products",
+    //   href: "/monitoring-systems",
+    //   children: [
+    //     { label: "Monitoring systems", href: "/monitoring-systems" },
+    //     { label: "Cloud platform", href: "/monitor" },
+    //     { label: "Sensors", href: "/sensors" },
+    //     { label: "Dashboards", href: "/graph-generator" },
+    //   ],
+    // },
+    { label: "Monitoring systems", href: "/monitoring-systems" },
+    { label: "Impact", href: "/impact" },
+    { label: "Our Story", href: "/our-story" },
+  ],
+  // login: { label: "Monitor Login", href: dashboardUrl, external: true },
+  contact: { label: "Get in touch", href: "/contact-us" },
+} as const;
+
+export const social = [
+  {
+    label: "Facebook",
+    href: "https://www.facebook.com/profile.php?id=100063586226079",
+  },
+  { label: "X", href: "https://x.com/Geotekwater" },
+  { label: "Instagram", href: "https://www.instagram.com/geotek_water/" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/geotekwater/" },
 ] as const;
 
-export const actions = {
-  demo: { label: "Request a demo", href: "/contact" },
-  monitor: { label: "Open the Monitor", href: dashboardUrl },
-  dashboard: { label: "Open the live dashboard", href: dashboardUrl },
+export const contact = {
+  address: [
+    "No 2 Opposite Old Government House Junction Rayfield, Jos, Nigeria.",
+  ],
+  email: "support@geotekwater.com",
+  // phone: "+234 000 000 0000",
 } as const;
 
-export const labels = {
-  example: "Example",
-  exampleNote: "Figures are illustrative.",
-  preview: "Preview",
-  previewNote: "Sample data",
-  placeholder: "Placeholder",
-  illustration: "Illustration",
-  externalHint: "opens in a new tab",
+export const contactPage = {
+  eyebrow: "Contact us",
+  title: "Let’s scale climate resilient water together",
+  lede: "Whether you need groundwater exploration, infrastructure monitoring, school WASH deployments, partnerships, or press, reach out and the Geotek team will help configure the right path.",
+  responseTime: {
+    label: "Typical response time",
+    value: "Within 1 to 2 business days",
+  },
+  channel: {
+    label: "Primary contact channel",
+    value: contact.email,
+  },
+  topicsTitle: "What would you like to discuss?",
+  topics: [
+    {
+      id: "monitoring",
+      title: "Monitoring & pilots",
+      body: "Geotek Monitor, sensor kits, predictive alerts, and community deployments.",
+    },
+    {
+      id: "exploration",
+      title: "Groundwater exploration",
+      body: "VES/ERT survey intelligence, drill guidance, and climate aware siting.",
+    },
+    {
+      id: "partnerships",
+      title: "Partnerships & programmes",
+      body: "Agency MoUs, NGO collaborations, grants, and scale up across many sites.",
+    },
+    {
+      id: "general",
+      title: "General enquiries",
+      body: "Press, documentary requests, careers, or anything else.",
+    },
+  ],
+  infoTitle: "Contact information",
+  infoLede:
+    "Connect with us directly, or follow Geotek for field updates and climate resilience work.",
+  formTitle: "Send us a message",
+  formLede: "Share a little context and we will respond as soon as possible.",
 } as const;
 
-/* ------------------------------------------------------------------ agents */
-
-export type AgentId = "pump" | "handpump" | "survey" | "climate" | "report";
-
-export type Agent = {
-  id: AgentId;
-  name: string;
-  domain: string;
-  summary: string;
-  missions: readonly { title: string; body: string }[];
-  example: { question: string; answer: string };
-  href: string;
-};
-
-export const agents: readonly Agent[] = [
-  {
-    id: "pump",
-    name: "Pump Agent",
-    domain: "Motorized pumps",
-    summary:
-      "Reads eight hours of flow and TDS readings from a motorized pump, classifies it as normal, degraded, or offline, and writes a short report from those numbers.",
-    missions: [
-      {
-        title: "Catch a failing pump",
-        body: "Compares average flow with the expected band for the pump's horsepower. Flow outside the band is flagged as degraded.",
-      },
-      {
-        title: "Confirm an outage",
-        body: "No active flow in the window means the pump is reported offline for that period.",
-      },
-      {
-        title: "Screen water quality",
-        body: "Grades TDS readings when they exist. TDS is a screening signal. It does not certify water as safe to drink.",
-      },
-    ],
-    example: {
-      question: "How is this pump doing?",
-      answer:
-        "Degraded. Over the last 8 hours the pump averaged 22 LPM, below the expected 30 to 80 LPM for a 1 HP pump. TDS averaged 310 ppm, which is good. A field inspection is recommended.",
+export const footer = {
+  blurb:
+    "AI-powered groundwater exploration and water infrastructure monitoring for climate-resilient communities.",
+  columns: [
+    {
+      title: "Applications",
+      links: [
+        {
+          label: "Groundwater exploration",
+          href: "/applications/groundwater-exploration",
+        },
+        {
+          label: "Infrastructure monitoring",
+          href: "/applications/infrastructure-monitoring",
+        },
+        {
+          label: "Community and governance",
+          href: "/applications/community-governance",
+        },
+      ],
     },
-    href: "/agents#pump",
-  },
-  {
-    id: "handpump",
-    name: "Handpump Agent",
-    domain: "Handpumps",
-    summary:
-      "Reads handle movement and flow from a handpump over eight hours and reports whether the pump is in use.",
-    missions: [
-      {
-        title: "Confirm use",
-        body: "Handle movement in the window is reported as movement_detected. People are drawing water.",
-      },
-      {
-        title: "Spot a quiet pump",
-        body: "No flow and no handle movement is reported as inactive.",
-      },
-      {
-        title: "Work with partial data",
-        body: "Flow without movement readings is reported as no_movement. Missing readings mean they were not collected, not that a sensor failed.",
-      },
-    ],
-    example: {
-      question: "Is this handpump being used?",
-      answer:
-        "Movement detected. Over the last 8 hours the handle moved 41 times, about 5 times an hour, and flow averaged 12 LPM across 18 samples. These readings are consistent with a pump in regular use.",
+    // {
+    //   title: "Products",
+    //   links: [
+    //     { label: "Monitoring systems", href: "/monitoring-systems" },
+    //     { label: "Cloud platform", href: "/monitor" },
+    //     { label: "Sensors", href: "/sensors" },
+    //     { label: "Dashboards", href: "/graph-generator" },
+    //   ],
+    // },
+    {
+      title: "Explore",
+      links: [
+        { label: "Monitoring systems", href: "/monitoring-systems" },
+        { label: "About", href: "/about" },
+        { label: "Cases", href: "/case-studies" },
+        // { label: "Monitor Login", href: dashboardUrl, external: true },
+      ],
     },
-    href: "/agents#handpump",
-  },
-  {
-    id: "survey",
-    name: "Survey Agent",
-    domain: "Resistivity surveys",
-    summary:
-      "Interprets a VES or ERT table and returns the geoelectric layers, a yield class, the stations to drill, and a drill depth.",
-    missions: [
-      {
-        title: "Read the layers",
-        body: "Groups measured resistivity into depth layers and labels each one, from overburden down to fresh rock.",
-      },
-      {
-        title: "Rate the yield",
-        body: "Rates the expected yield from the thickness of the water-bearing layers.",
-      },
-      {
-        title: "Recommend the drill point",
-        body: "Names the stations to drill and the depth to reach.",
-      },
-    ],
-    example: {
-      question: "Where should we drill, and how deep?",
-      answer:
-        "Drill at station 4 to 62 m. Fractured, possibly water-bearing rock runs from 38 to 62 m, under 9 m of overburden. Expected yield is low to moderate.",
-    },
-    href: "/survey#layers",
-  },
-  {
-    id: "climate",
-    name: "Climate Agent",
-    domain: "Hydroclimate",
-    summary:
-      "Reads twelve months of NASA POWER and CHIRPS data at the survey point and describes recharge and seasonal water access.",
-    missions: [
-      {
-        title: "Measure rainfall at the point",
-        body: "Pulls daily rainfall, temperature, and humidity for the survey coordinates.",
-      },
-      {
-        title: "Describe recharge",
-        body: "Explains what the year's rainfall means for groundwater recharge at that point.",
-      },
-      {
-        title: "Flag the dry season",
-        body: "Names the dry-season months and what they mean for water access.",
-      },
-    ],
-    example: {
-      question: "What does the climate mean for this borehole?",
-      answer:
-        "Rainfall at this point was 1,140 mm over the last 12 months, most of it between May and October. Recharge is seasonal. Expect the lowest water levels from January to March.",
-    },
-    href: "/survey#climate",
-  },
-  {
-    id: "report",
-    name: "Report Agent",
-    domain: "Survey reports",
-    summary:
-      "Writes the survey report for the PDF: introduction, geology, hydroclimate, conclusion, and an executive summary.",
-    missions: [
-      {
-        title: "Write each section",
-        body: "Drafts the narrative sections from the survey results and the climate assessment.",
-      },
-      {
-        title: "Summarize for decision makers",
-        body: "Adds an executive summary a client can read in a minute.",
-      },
-      {
-        title: "Keep the numbers",
-        body: "Layer values, depths, yield class, and drill depth come from the Survey Agent. The Report Agent never rewrites them.",
-      },
-    ],
-    example: {
-      question: "Summarize this survey for the client.",
-      answer:
-        "The survey found a water-bearing zone between 38 and 62 m. Drilling to 62 m at station 4 is recommended, with a low to moderate expected yield. Rainfall is seasonal, so the yield should be confirmed with a pump test.",
-    },
-    href: "/survey#report",
-  },
-];
-
-/* -------------------------------------------------------------------- home */
-
-export type Decision = {
-  id: string;
-  agent: string;
-  source: string;
-  status: string;
-  tone: "ok" | "alert";
-  line: string;
-  outcome: string;
-};
+  ],
+} as const;
 
 export const home = {
   hero: {
-    eyebrow: "AI for water infrastructure",
-    headline: ["AI that knows", "where water is,", "and when it stops."],
-    lede: "Geotek's agents read sensor data from pumps and resistivity data from field surveys. They tell you which water points are failing and where to drill the next one.",
-    cardLabel: "Example report",
-    cardNote: "Example reports. The statuses are the ones the agents return.",
-    decisions: [
-      {
-        id: "degraded",
-        agent: "Pump Agent",
-        source: "8-hour report",
-        status: "degraded",
-        tone: "alert",
-        line: "Average flow 22 LPM. Expected 30 to 80 LPM for a 1 HP pump.",
-        outcome: "Field inspection recommended.",
-      },
-      {
-        id: "movement",
-        agent: "Handpump Agent",
-        source: "8-hour report",
-        status: "movement_detected",
-        tone: "ok",
-        line: "41 handle movements and steady flow in the window.",
-        outcome: "The pump is in regular use.",
-      },
-      {
-        id: "drill",
-        agent: "Survey Agent",
-        source: "Resistivity survey",
-        status: "drill to 62 m",
-        tone: "ok",
-        line: "Water-bearing rock from 38 to 62 m. Low to moderate yield.",
-        outcome: "Station 4 recommended.",
-      },
-      {
-        id: "offline",
-        agent: "Pump Agent",
-        source: "8-hour report",
-        status: "offline",
-        tone: "alert",
-        line: "No active flow in the last 8 hours.",
-        outcome: "Reported offline for the period.",
-      },
-      {
-        id: "normal",
-        agent: "Pump Agent",
-        source: "8-hour report",
-        status: "normal",
-        tone: "ok",
-        line: "Average flow 54 LPM, inside the 30 to 80 LPM band. TDS 240 ppm.",
-        outcome: "Consistent with normal operation.",
-      },
-    ] satisfies Decision[],
+    headline: "Secure groundwater. Keep water systems online.",
+    subhead:
+      "AI-powered systems for groundwater exploration and water infrastructure monitoring climate-resilient water access for underserved communities.",
+    cta: { label: "Explore Geotek Monitor", href: "/monitoring-systems" },
+    stats: [
+      { value: "50+", label: "Pilot sites" },
+      { value: "30%+", label: "Downtime reduction" },
+      { value: "1,000+", label: "Infrastructures" },
+    ],
   },
-  audiences: {
-    title: "Built for the people responsible for water",
+  sponsors: {
+    eyebrow: "Supported by",
+    items: [
+      { name: "776 Foundation", src: "/sponsors/776_foundation.png" },
+      { name: "Grand Challenges Canada", src: "/sponsors/grand_challenge_canada.jpg" },
+      { name: "Swarovski Foundation", src: "/sponsors/swarovski.png" },
+      { name: "The Water Council", src: "/sponsors/water_council.svg" },
+      { name: "Waislitz Foundation", src: "/sponsors/waislitz_foundation.png" },
+      { name: "Xylem", src: "/sponsors/xylem.svg" },
+      { name: "Young Climate Prize", src: "/sponsors/young_climate_prize.png" },
+    ],
+  },
+  intro: {
+    lead: "Over 400 million people in Sub-Saharan Africa lack basic drinking water. Droughts deplete aquifers, floods contaminate wells, and 30 to 40% of boreholes fail within a few years of installation.",
+    body: "Geotek Monitor connects groundwater intelligence, infrastructure telemetry, and community reports so crews can site systems correctly and act before a water point fails.",
+  },
+  steps: {
+    title: "From aquifer to action",
     items: [
       {
-        id: "public",
-        title: "Governments and utilities",
-        body: "See which water points work across a state or the whole country, and where the risk is rising.",
-        link: { label: "Tour the Monitor", href: "/monitor" },
+        number: "01",
+        title: "Explore",
+        body: "Interpret VES/ERT survey tables into layers, yield class, and drill guidance, then add climate context and a written report.",
       },
       {
-        id: "funders",
-        title: "NGOs and funders",
-        body: "Check that the water points you paid for are still delivering, with a report on each one every eight hours.",
-        link: { label: "See the agents", href: "/agents" },
+        number: "02",
+        title: "Instrument",
+        body: "Install compact sensor kits on boreholes, kiosks and community systems.",
       },
       {
-        id: "field",
-        title: "Drilling and survey teams",
-        body: "Turn a resistivity table into layers, a yield class, and a drill depth, with the report already written.",
-        link: { label: "See how survey works", href: "/survey" },
+        number: "03",
+        title: "Stream",
+        body: "Telemetry flows via NB-IoT or LoRa into Geotek Monitor.",
+      },
+      {
+        number: "04",
+        title: "Act",
+        body: "Predictive alerts, community reports and technician tasks keep systems online.",
+      },
+    ],
+    caption:
+      "Geotek Monitor shows live sites, alerts, coverage and guided maintenance for field crews and water agencies.",
+  },
+  applications: {
+    title: "Where Geotek Monitor works",
+    lede: "Choose the part of the water chain that matches your programme.",
+  },
+  benefits: {
+    title: "See the data. Make the decision.",
+    items: [
+      {
+        title: "Real-time infrastructure data",
+        body: "Flow, pressure, pump current and quality proxies stream from the field as conditions change.",
+      },
+      {
+        title: "One Monitor platform",
+        body: "Groundwater insights, sensor telemetry and community reports in a single cloud workflow.",
+      },
+      {
+        title: "Field-proven sensors",
+        body: "Compact kits designed for boreholes, water kiosks and community systems in climate-vulnerable regions.",
+      },
+      {
+        title: "Configurable per site",
+        body: "Match sensors, alert thresholds and technician workflows to each community and agency.",
       },
     ],
   },
-  proof: {
-    label: "Partners and press",
-    items: [
-      { id: "swarovski", kind: "Partnered with", name: "Swarovski Foundation" },
-      { id: "bbc", kind: "Featured by", name: "BBC" },
-    ],
+  setupCta: {
+    title: "Scale climate-resilient water access with Geotek Monitor.",
+    body: "Tell us about your communities, schools or agency network. We’ll help configure exploration, sensors and monitoring for your programme.",
+    cta: { label: "Get started", href: "/contact-us" },
   },
-  agents: {
-    eyebrow: "The agents",
-    title: "Five agents. Each one has one job.",
-    lede: "Every agent takes a defined set of field data and returns a decision a team can act on.",
-    missionsLabel: "What it does",
-    questionLabel: "The question",
-    answerLabel: "What the agent writes",
-    more: "How it works",
-  },
-  capabilities: {
-    eyebrow: "What Geotek does",
-    title: "From a sensor reading to a decision",
-    items: [
-      {
-        id: "monitoring",
-        kicker: "Pump Agent and Handpump Agent",
-        title: "Know which water points are working.",
-        body: "Sensors on motorized pumps and handpumps send flow, TDS, and handle-movement readings. The agents turn each eight-hour window into a status and a short report.",
-        points: [
-          "A report on each water point every eight hours",
-          "Plain statuses: normal, degraded, offline",
-          "Flow checked against the pump's horsepower band",
-          "Reports cite only the readings that were collected",
-        ],
-        link: { label: "See the agents", href: "/agents" },
-      },
-      {
-        id: "groundwater",
-        kicker: "Survey, Climate, and Report Agents",
-        title: "Go from a field survey to a drill decision.",
-        body: "A VES or ERT table goes in. Geotek returns the layers, the yield class, the stations to drill, and the depth, along with a written report.",
-        points: [
-          "Geoelectric layers with depths and rock types",
-          "A yield class and a recommended drill depth",
-          "Twelve months of rainfall and recharge context",
-          "A PDF report with an executive summary",
-        ],
-        link: { label: "See how survey works", href: "/survey" },
-      },
-      {
-        id: "national",
-        kicker: "Geotek Monitor",
-        title: "See every state on one screen.",
-        body: "The Geotek Monitor is the National Water Intelligence System. It shows risk and uptime by state, a map of water points, and a feed of AI Insights.",
-        points: [
-          "State Navigator with risk level and uptime",
-          "Map and satellite view of water points",
-          "AI Insights on contamination, scarcity, and maintenance",
-          "Community Android app and data requests",
-        ],
-        link: { label: "Tour the Monitor", href: "/monitor" },
-      },
-    ],
-  },
-  /**
-   * CONFIRM BEFORE LAUNCH: these three figures are copied from the live dashboard
-   * as it read on 30 Nov 2026. They need sign-off from Geotek before publication.
-   */
-  stats: {
-    title: "The Monitor today",
-    items: [
-      { id: "sites", value: 266, suffix: "", label: "sites monitored across Nigeria" },
-      { id: "accuracy", value: 94, suffix: "%", label: "accuracy rate reported for predictive analytics" },
-      { id: "downloads", value: 2, suffix: "k", label: "downloads of the community app" },
-    ],
-    source: "Figures as shown on the Geotek Monitor.",
-  },
-  monitor: {
-    eyebrow: "Geotek Monitor",
-    title: "The national picture lives on the Monitor.",
-    body: "The Monitor is Geotek's live dashboard. This site describes it. The dashboard itself runs at",
-    tour: { label: "Tour the features", href: "/monitor" },
-  },
-  testimonials: {
-    eyebrow: "From the communities",
-    title: "What changes at the water point",
-    items: [
-      {
-        id: "gadabiu",
-        quote:
-          "Our community suffered from terrible water scarcity until the Geotek water kiosk came. It serves clean water to everybody without any downtime.",
-        name: "Abugu Rachael",
-        place: "Gadabiu community",
-      },
-      {
-        id: "ikukumu",
-        quote:
-          "We are lucky to have a platform where we can communicate and relay information about any issues with our borehole.",
-        name: "Bulus Ismail",
-        place: "Ikukumu community",
-      },
-    ],
-  },
-  cta: {
-    title: "See what the agents say about your water points.",
-    body: "Tell us what you run or fund. We will walk you through the agents and the Monitor.",
+  mission: {
+    title:
+      "The goal is to secure Africa’s groundwater reserves and keep community water systems resilient.",
+    cta: { label: "About Geotek", href: "/about" },
+    secondary: { label: "Watch the documentary", href: documentaryUrl },
   },
 } as const;
 
-/* ------------------------------------------------------------------ agents page */
+export type ProductBadge = "Subscription" | "Consultancy";
 
-export const agentsPage = {
-  intro: {
-    eyebrow: "Infrastructure agents",
-    title: "Two agents watch every monitored pump.",
-    lede: "The Pump Agent and the Handpump Agent each read eight hours of sensor data, classify the water point, and write a short report.",
+export type Product = {
+  slug: string;
+  name: string;
+  badge: ProductBadge;
+  category: string;
+  summary: string;
+  parameters: string[];
+  href: string;
+  applications: string[];
+  whatYouGet: { title: string; body: string }[];
+  body: string[];
+};
+
+export const products: Product[] = [
+  {
+    slug: "aquifer-intelligence",
+    name: "Aquifer Intelligence",
+    badge: "Subscription",
+    category: "Groundwater exploration analytics",
+    summary:
+      "Survey intelligence that turns a VES/ERT field table into geoelectric layers, yield class, and drill guidance, then adds point-scale climate context and a written PDF report without overwriting the resistivity results.",
+    parameters: ["Yield class", "Layers", "Drill depth", "Climate context"],
+    href: "/products/aquifer-intelligence",
+    applications: ["groundwater-exploration"],
+    whatYouGet: [
+      {
+        title: "Resistivity interpretation",
+        body: "Rule-based engine reads the VES/ERT table and returns layers, figures, yield class, drill stations, and depth for basement terrain.",
+      },
+      {
+        title: "Climate context",
+        body: "NASA POWER and CHIRPS over a trailing 12-month window at the survey point for recharge and seasonal access.",
+      },
+      {
+        title: "Written survey report",
+        body: "Executive summary and narratives for the PDF, with template fallbacks if an agent fails.",
+      },
+      {
+        title: "Monitor integration",
+        body: "Survey outputs feed the same Geotek Monitor workflow used after commissioning.",
+      },
+    ],
+    body: [
+      "Aquifer Intelligence is the exploration layer of Geotek Monitor, built around how surveys are actually run in climate-vulnerable communities.",
+      "Layer depths, yield class, and drill recommendations come from the resistivity survey engine. Language-model agents prepare climate narrative and report text only. They do not rewrite the survey numbers.",
+    ],
   },
-  report: {
-    eyebrow: "The eight-hour report",
-    title: "Four steps, every eight hours",
-    steps: [
+  {
+    slug: "sensor-kits",
+    name: "Sensor Kits",
+    badge: "Subscription",
+    category: "Real-time infrastructure monitoring",
+    summary:
+      "Compact IoT kits on boreholes, water kiosks, piped schemes and community systems measure flow, pressure, pump current and water-quality proxies, streaming via NB-IoT or LoRa.",
+    parameters: ["Flow", "Pressure", "Pump current", "Quality proxies"],
+    href: "/products/sensor-kits",
+    applications: ["infrastructure-monitoring"],
+    whatYouGet: [
       {
-        title: "Collect",
-        body: "Sensors send flow readings, plus TDS on motorized pumps and handle movement on handpumps.",
+        title: "Multi-parameter telemetry",
+        body: "Capture the signals that reveal pump stress, downtime and contamination risk.",
       },
       {
-        title: "Summarize",
-        body: "Readings are totaled for the window: volume delivered, average and latest flow, and sample counts.",
+        title: "NB-IoT and LoRa connectivity",
+        body: "Keep remote sites connected with modular protocols suited to field conditions.",
       },
       {
-        title: "Classify",
-        body: "The agent picks one status. A rule-based result is its starting point.",
+        title: "One Monitor platform",
+        body: "Live readings, thresholds and exports in a single portal for crews and agencies.",
       },
       {
-        title: "Report",
-        body: "It writes two to four sentences that cite the numbers and say what they mean.",
+        title: "Works across assets",
+        body: "Deploy on boreholes, kiosks, solar water systems and school WASH points.",
+      },
+    ],
+    body: [
+      "Sensor Kits turn invisible community water infrastructure into a live, monitored network.",
+      "Telemetry feeds predictive models that forecast faults and quality risks before systems fail.",
+    ],
+  },
+  {
+    slug: "predictive-maintenance",
+    name: "Predictive Maintenance",
+    badge: "Subscription",
+    category: "AI failure and disruption forecasting",
+    summary:
+      "Predictive AI analyzes flow patterns, pump current, runtime irregularities and turbidity trends to forecast pump faults, aquifer decline and service disruptions days to weeks ahead.",
+    parameters: ["Fault risk", "Downtime", "Stress alerts", "Contamination risk"],
+    href: "/products/predictive-maintenance",
+    applications: ["infrastructure-monitoring"],
+    whatYouGet: [
+      {
+        title: "High-stress alerts",
+        body: "Signals such as falling flow with rising motor current trigger actionable warnings for technicians.",
+      },
+      {
+        title: "Early contamination cues",
+        body: "Correlate turbidity and related proxies with rainfall and seasonal groundwater shifts.",
+      },
+      {
+        title: "Guided maintenance",
+        body: "Local technicians receive prioritized tasks before communities lose access.",
+      },
+      {
+        title: "Network resilience metrics",
+        body: "Governments see uptime, risk and coverage across the monitored portfolio.",
+      },
+    ],
+    body: [
+      "Predictive Maintenance is how Geotek Monitor turns telemetry into prevention.",
+      "Pilot results show 30%+ reduction in downtime and a path toward 90 to 95% uptime versus typical national averages of 60 to 70%.",
+    ],
+  },
+  {
+    slug: "community-app",
+    name: "Geotek Water App",
+    badge: "Subscription",
+    category: "Community reporting and technician tasking",
+    summary:
+      "Residents report outages, wait times and water-quality concerns on a low-bandwidth mobile app. Trained women and youth technicians receive AI-guided maintenance tasks.",
+    parameters: ["Outages", "Wait times", "Quality reports", "Work orders"],
+    href: "/products/community-app",
+    applications: ["community-governance"],
+    whatYouGet: [
+      {
+        title: "Community reporting",
+        body: "Capture outages and quality concerns from the people who use the water point every day.",
+      },
+      {
+        title: "Technician workflows",
+        body: "Route guided maintenance to local women and youth technicians.",
+      },
+      {
+        title: "Inclusive governance",
+        body: "Water committees co-decide siting, oversee installs and interpret dashboards.",
+      },
+      {
+        title: "Agency visibility",
+        body: "State water agencies and partners see live coverage alongside field reports.",
+      },
+    ],
+    body: [
+      "The Geotek Water App closes the loop between infrastructure telemetry and lived experience.",
+      "Community feedback retrains models and keeps ownership with local institutions.",
+    ],
+  },
+  {
+    slug: "field-water-systems",
+    name: "Field Water Systems",
+    badge: "Consultancy",
+    category: "Boreholes, kiosks and school WASH",
+    summary:
+      "Design, drill, rehabilitate and commission boreholes, water kiosks and school WASH systems, then instrument them so every new point teaches the next decision.",
+    parameters: ["Boreholes", "Water kiosks", "School WASH", "Rehab"],
+    href: "/products/field-water-systems",
+    applications: ["infrastructure-monitoring", "community-governance"],
+    whatYouGet: [
+      {
+        title: "Climate-aware siting",
+        body: "Pair drilling and rehab with Aquifer Intelligence so systems are placed to last.",
+      },
+      {
+        title: "Commissioning with sensors",
+        body: "New and rehabilitated assets leave the field already streaming into Monitor.",
+      },
+      {
+        title: "School WASH programmes",
+        body: "Support Education WASH deployments such as SUBEB school sites.",
+      },
+      {
+        title: "Local delivery capacity",
+        body: "Backed by fabrication labs, rotary drilling and sensor manufacturing capacity in Nigeria.",
+      },
+    ],
+    body: [
+      "Geotek has installed over 1,000 water infrastructures across northern Nigeria with partners including the British Council’s #DestinationZero, the World Bank and state ministries.",
+      "Field Water Systems keep exploration, construction and monitoring in one chain.",
+    ],
+  },
+];
+
+export type Application = {
+  slug: string;
+  title: string;
+  summary: string;
+  whyTitle: string;
+  whyBody: string;
+  parameters: string[];
+  productSlugs: string[];
+  imageTone: string;
+};
+
+export const applications: Application[] = [
+  {
+    slug: "groundwater-exploration",
+    title: "Groundwater exploration",
+    summary:
+      "Survey intelligence that turns a VES/ERT field table into layers, yield class, and drill guidance, plus climate context and a written report.",
+    whyTitle: "Why groundwater intelligence?",
+    whyBody:
+      "Communities depend on groundwater that is poorly mapped and increasingly stressed by drought and heat. Without timely hydro-climatic data, drilling fails and scarce reserves are put at risk.",
+    parameters: [
+      "Geoelectric layers",
+      "Yield class",
+      "Drill depth",
+      "Climate context",
+    ],
+    productSlugs: ["aquifer-intelligence"],
+    imageTone: "from-blue-950 to-indigo-800",
+  },
+  {
+    slug: "infrastructure-monitoring",
+    title: "Infrastructure monitoring",
+    summary:
+      "Keep boreholes, water kiosks and community systems online with sensor telemetry and predictive maintenance.",
+    whyTitle: "Why continuous infrastructure monitoring?",
+    whyBody:
+      "Thirty to forty percent of community water infrastructures fail within a few years due to poor siting and lack of monitoring. Real-time telemetry lets crews act before outages and contamination spread.",
+    parameters: ["Flow", "Pressure", "Pump current", "Quality proxies", "Uptime"],
+    productSlugs: ["sensor-kits", "predictive-maintenance", "field-water-systems"],
+    imageTone: "from-slate-800 to-teal-800",
+  },
+  {
+    slug: "community-governance",
+    title: "Community and governance",
+    summary:
+      "Put communities, technicians and water agencies in the same loop, with reports, alerts and dashboards for equitable, local ownership.",
+    whyTitle: "Why community integration?",
+    whyBody:
+      "Donor-driven systems collapse when external support ends. Local committees, women and youth technicians, and formal MoUs with state agencies keep Geotek Monitor owned where water is used.",
+    parameters: [
+      "Community reports",
+      "Technician tasks",
+      "Committee oversight",
+      "Agency dashboards",
+    ],
+    productSlugs: ["community-app", "field-water-systems"],
+    imageTone: "from-sky-900 to-cyan-700",
+  },
+];
+
+export const cases = [
+  {
+    slug: "nigerian-community-pilots",
+    kind: "Pilots",
+    place: "Nigeria",
+    tag: "PILOTS · 776 FOUNDATION & SWAROVSKI",
+    title: "Geotek Monitor pilots across vulnerable Nigerian communities",
+    summary:
+      "Since 2023, pilots across 50+ sites delivered improved access, 30%+ downtime reduction, early contamination detection and cost savings.",
+    challenge:
+      "Climate shocks and unmanaged boreholes left communities reacting only after wells failed or contamination spread.",
+    solution:
+      "Deployed Geotek Monitor with exploration analytics, sensor kits and community participation, backed by the 776 Foundation and Swarovski.",
+    result:
+      "Measurable reliability gains and a validated model ready to scale from dozens to hundreds of communities.",
+    image: {
+      src: "/media/applications/community/water-point-nigeria.jpg",
+      alt: "Child drinking from a hand-pump borehole spout in rural Nigeria",
+    },
+  },
+  {
+    slug: "bbc-storyworks-documentary",
+    kind: "Media",
+    place: "Nigeria",
+    tag: "MEDIA · BBC STORYWORKS",
+    title: "Creatives for Our Future film by BBC StoryWorks",
+    summary:
+      "In ‘The Climate and Us’ for the Global Climate and Health Alliance, the Swarovski Foundation’s BBC StoryWorks film follows Joshua Ichor safeguarding water sources in Nigeria.",
+    challenge:
+      "Climate pressure on clean water access in Nigeria needed a clear public story linking health risk to local solutions already in the field.",
+    solution:
+      "A 6-minute BBC StoryWorks feature follows Creatives for Our Future alumnus Joshua Ichor as he develops Geotek Monitor and water kiosks, with mentor insights from Tosin Oshinowo.",
+    result:
+      "Geotek’s work reached a BBC.com hub of 31 climate-and-health stories spanning six continents.",
+    documentaryHref: documentaryUrl,
+    image: {
+      src: "/media/cases/bbc-storyworks-01.jpg",
+      alt: "Joshua Ichor and a teammate with a Geotek Borehole Monitor during BBC StoryWorks filming",
+    },
+    gallery: [
+      {
+        src: "/media/cases/bbc-storyworks-02.jpg",
+        alt: "Installing a Geotek Borehole Monitor on a community water point",
+      },
+      {
+        src: "/media/cases/bbc-storyworks-03.jpg",
+        alt: "Community water use and daily life captured for the BBC StoryWorks film",
+      },
+      {
+        src: "/media/cases/bbc-storyworks-04.jpg",
+        alt: "Woman carrying water with a child on her back in a Nigerian community",
       },
     ],
   },
-  inputsLabel: "What it reads",
-  statusesLabel: "What it returns",
-  narrativeLabel: "Example report",
-  bandLabel: "Expected flow by pump size",
-  details: [
+  {
+    slug: "subeb-education-wash",
+    kind: "Schools",
+    place: "North-central Nigeria",
+    tag: "SCHOOLS · SUBEB EDUCATION WASH",
+    title: "Monitored water access for 20 schools",
+    summary:
+      "Deployments spanning north-central Nigeria include 20 schools under SUBEB’s Education WASH initiative.",
+    challenge:
+      "School WASH points lacked continuous monitoring, leaving students exposed to outages and quality risks.",
+    solution:
+      "Instrument school water systems and connect them to Geotek Monitor with local technician support.",
+    result:
+      "Schools join the same resilience network as community boreholes and kiosks, visible to agencies and partners.",
+    image: {
+      src: "/media/applications/infrastructure/assets/community-system.jpg",
+      alt: "Children collecting water from a standpipe in a Nigerian city centre",
+    },
+  },
+  {
+    slug: "global-citizen-plateau",
+    kind: "Recognition",
+    place: "Plateau State",
+    tag: "RECOGNITION · GLOBAL CITIZEN & PLATEAU STATE",
+    title: "Waislitz Award 2025 and Plateau State endorsement",
+    summary:
+      "Geotek earned the 2025 Global Citizen Waislitz Award; Plateau State formally endorsed Geotek Monitor for statewide infrastructure resilience.",
+    challenge:
+      "State water agencies needed a trusted, locally proven system for reliability, contamination risk and drought/flood response.",
+    solution:
+      "Pilot delivery plus partnership with Plateau State government aligned Monitor with state water priorities.",
+    result:
+      "Award recognition, government endorsement, and a path to embed Monitor in day-to-day utility operations.",
+    image: {
+      src: "/media/cases/joshua-ichor-waislitz.jpg",
+      alt: "Joshua Ichor, Founder and CEO of Geotek Water Solutions, 2025 Global Citizen Waislitz People’s Choice winner",
+    },
+  },
+] as const;
+
+export const about = {
+  title: "About Geotek",
+  eyebrow: "Geotek Water Solutions",
+  lede: "Practical, research-driven technology for groundwater discovery, infrastructure monitoring, and climate-resilient water access across sub-Saharan Africa.",
+  story: [
+    "At Geotek, our mission is to develop practical and cutting-edge solutions to water shortage and to offer knowledge that supports groundwater management in sub-Saharan Africa. Water scarcity is a combined concern of climate stress, weak data, and systems that fail after they are built.",
+    "We advance the sustainability of water use by encouraging ethical groundwater discovery and management, and by supporting local efforts to build resilience against the damaging effects of climate change.",
+    "Geotek Water Solutions Ltd is a Nigeria-registered company based in Jos, Plateau State. Our tools enhance understanding of groundwater and help communities, crews, and agencies make better decisions in a region most threatened by water scarcity and freshwater depletion.",
+    "Today that work runs through Geotek Monitor: survey intelligence, live telemetry, predictive alerts, and community ownership so every water point stays visible, predictable, and locally governed.",
+  ],
+  pillars: [
     {
-      id: "pump",
-      name: "Pump Agent",
-      domain: "Motorized pumps",
-      summary:
-        "Flow is the main signal. The agent compares the average active flow with the band expected for the pump's horsepower, then grades TDS if samples exist.",
-      inputs: ["Flow, in liters per minute", "TDS, in ppm, when collected", "Pump horsepower"],
-      statuses: [
-        {
-          word: "normal",
-          tone: "ok",
-          meaning: "Flow is inside the expected band and water-quality screening is acceptable.",
-          next: "Nothing to do.",
-        },
-        {
-          word: "degraded",
-          tone: "alert",
-          meaning: "Flow is outside the expected band, or the TDS screening is poor.",
-          next: "Send someone to inspect the pump.",
-        },
-        {
-          word: "offline",
-          tone: "alert",
-          meaning: "No active flow was observed in the window.",
-          next: "Find out why the pump is not running.",
-        },
-      ],
-      bands: [
-        { size: "0.5 HP", flow: "20 to 60 LPM" },
-        { size: "1 HP", flow: "30 to 80 LPM" },
-        { size: "1.5 HP", flow: "40 to 100 LPM" },
-      ],
-      narrative:
-        "Over the last 8 hours the pump delivered about 5,300 L, averaging 22 LPM across 48 active samples, against an expected 30 to 80 LPM for a 1 HP pump. TDS averaged 310 ppm, which is good. Flow is below the expected range, so the pump is flagged as degraded and a field inspection is recommended.",
-      narrativeStatus: "degraded",
+      title: "Mission",
+      body: "Founded by passionate builders, our integrated design comes from a research-driven approach. We turn field measurement into decisions communities and agencies can trust.",
     },
     {
-      id: "handpump",
-      name: "Handpump Agent",
-      domain: "Handpumps",
-      summary:
-        "The agent reads how often the handle moved, for how long, and how much water flowed, then says whether the pump is in use.",
-      inputs: ["Flow, in liters per minute", "Handle movement, when collected"],
-      statuses: [
-        {
-          word: "movement_detected",
-          tone: "ok",
-          meaning: "Handle movement was observed in the window.",
-          next: "The pump is in use.",
-        },
-        {
-          word: "no_movement",
-          tone: "ok",
-          meaning: "Water flowed, and no handle movement was recorded.",
-          next: "Read it alongside the flow figures.",
-        },
-        {
-          word: "inactive",
-          tone: "alert",
-          meaning: "No flow and no handle movement in the window.",
-          next: "Find out why nobody is drawing water.",
-        },
-      ],
-      bands: [],
-      narrative:
-        "Over the last 8 hours the hand pump was in regular use. Flow averaged 12 LPM across 18 samples, and the handle moved 41 times, about 5 times an hour, for roughly 600 seconds of pumping. These readings are consistent with a pump in normal operation.",
-      narrativeStatus: "movement_detected",
+      title: "Values",
+      body: "Sub-Saharan Africa is among the regions most affected by water scarcity. Roughly one in three residents experience shortage. We build with equity, local ownership, and scientific rigor.",
+    },
+    {
+      title: "Vision",
+      body: "Groundwater aquifers, among the most significant freshwater sources, are stressed by rising drought. We work toward climate-resilient access that lasts beyond any single project cycle.",
     },
   ],
-  limits: {
-    eyebrow: "How far it goes",
-    title: "What the agents will not do",
-    items: [
-      {
-        title: "Invent a reading",
-        body: "Reports cite only the metrics that were collected. If TDS or handle movement is missing, the report says it was not collected.",
-      },
-      {
-        title: "Treat missing data as a fault",
-        body: "A missing sample is not a broken sensor. The agent bases the report on the readings it has.",
-      },
-      {
-        title: "Certify drinking water",
-        body: "TDS is a screening signal. A good TDS reading does not certify water as safe to drink.",
-      },
-      {
-        title: "Leave you without a report",
-        body: "If the language model fails, the rule-based status and a template report are used instead.",
-      },
-    ],
+  why: {
+    title: "Why Geotek",
+    body: "We connect exploration, instrumentation, and governance in one chain. That means fewer dry wells from poor siting, earlier alerts before pumps fail, and community reports that reach technicians and agencies in the same loop.",
   },
+  stats: [
+    { value: "50+", label: "Monitored pilot sites" },
+    { value: "$500k+", label: "Invested in field delivery" },
+    { value: "1,000+", label: "Water infrastructures installed" },
+    { value: "1M+", label: "People reached across operations" },
+  ],
+  founders: [
+    {
+      name: "Joshua Ichor",
+      role: "Founder & CEO",
+      image: {
+        src: "/media/about/joshua-ichor.jpg",
+        alt: "Joshua Ichor, Founder and CEO of Geotek Water Solutions",
+      },
+      bio: "Award-winning geologist and Global Citizen Waislitz 2025 People’s Choice winner. A 776 Fellow whose work spans Africa and Europe, Joshua leads Geotek’s mission to secure groundwater and keep community water systems online. Growing up with water insecurity shaped a company built to make aquifers and infrastructure visible, predictable, and locally owned.",
+    },
+    {
+      name: "Steve Odinkaru",
+      role: "Co-Founder & CTO",
+      image: {
+        src: "/media/about/steve-odinkaru.jpg",
+        alt: "Steve Odinkaru, Co-Founder and CTO of Geotek Water Solutions",
+      },
+      bio: "Technologist and innovator who co-founded Geotek Water Solutions and leads product and systems engineering. Steve has driven IoT and AI monitoring for water quality and infrastructure, including work recognized through Swarovski Foundation and 776 Climate Fellowship support, and represents Geotek in global climate-resilience forums.",
+    },
+  ],
+  team: [
+    {
+      name: "Nandom Mampak",
+      role: "Hydrogeologist",
+      bio: "Ensures scientific rigor in aquifer analysis.",
+    },
+    {
+      name: "Grace Pam",
+      role: "Hydrogeologist",
+      bio: "Leading woman hydrogeologist promoting gender inclusion.",
+    },
+    {
+      name: "Gabriel Daigbe",
+      role: "Data scientist",
+      bio: "Develops predictive AI models for Geotek Monitor.",
+    },
+    {
+      name: "Anjorin Blessing",
+      role: "CFO",
+      bio: "Manages financial operations and grant compliance.",
+    },
+  ],
+  partners: [
+    "Klarna",
+    "Milkywire",
+    "776 Foundation",
+    "Global Citizen",
+    "UNDP",
+    "UNICEF",
+    "Swarovski",
+    "BBC StoryWorks",
+  ],
 } as const;
-
-/* ------------------------------------------------------------------ survey page */
-
-export const surveyPage = {
-  intro: {
-    eyebrow: "Survey intelligence",
-    title: "From a field table to a drill decision.",
-    lede: "Three agents work in sequence on every survey. One interprets the resistivity data, one adds climate context, and one writes the report.",
-  },
-  pipeline: {
-    eyebrow: "The pipeline",
-    title: "Five stages, one report",
-    steps: [
-      {
-        id: "table",
-        agent: "Input",
-        title: "Field table",
-        body: "A VES or ERT table from the field, as CSV, XLSX, TXT, DAT, or XYZ.",
-      },
-      {
-        id: "layers",
-        agent: "Survey Agent",
-        title: "Layers",
-        body: "Cleans the readings, groups resistivity into depth layers, and labels each layer with a rock type. Produces 1D, 2D, and 3D figures.",
-      },
-      {
-        id: "drill",
-        agent: "Survey Agent",
-        title: "Drill recommendation",
-        body: "Rates the yield from the thickness of the water-bearing layers, then names the stations and the depth to drill.",
-      },
-      {
-        id: "climate",
-        agent: "Climate Agent",
-        title: "Climate context",
-        body: "Reads twelve months of NASA POWER and CHIRPS data at the survey coordinates and describes recharge and the dry season.",
-      },
-      {
-        id: "report",
-        agent: "Report Agent",
-        title: "PDF report",
-        body: "Writes the introduction, geology, hydroclimate, conclusion, and executive summary around the measured results.",
-      },
-    ],
-  },
-  column: {
-    eyebrow: "What comes back",
-    title: "Layers, a yield class, and a depth",
-    body: "The Survey Agent works from the values you measured. Layer depths, the yield class, and the drill depth are calculated from the table, and the language models never change them.",
-    caption: "Illustration of a layered column. It is not a measured profile.",
-    layers: [
-      { id: "overburden", label: "Topsoil and lateritic overburden" },
-      { id: "weathered", label: "Slightly fractured, weathered rock" },
-      { id: "aquifer", label: "Fractured rock, possibly water-bearing" },
-      { id: "fresh", label: "Fresh rock" },
-    ],
-    output: [
-      { label: "Overburden", value: "9 m" },
-      { label: "Water-bearing zone", value: "38 to 62 m" },
-      { label: "Expected yield", value: "Low to moderate" },
-      { label: "Recommended depth", value: "62 m" },
-      { label: "Recommended station", value: "4" },
-    ],
-  },
-  limits: {
-    eyebrow: "How far it goes",
-    title: "What the survey agents will not claim",
-    items: [
-      {
-        title: "A true inversion",
-        body: "The Survey Agent interprets measured and apparent resistivity values. It does not run a resistivity inversion.",
-      },
-      {
-        title: "A catchment model",
-        body: "Climate is read at the survey point. It does not represent a whole catchment.",
-      },
-      {
-        title: "A forecast",
-        body: "The climate window is the last twelve months. Nothing is predicted beyond it.",
-      },
-      {
-        title: "A pump-test result",
-        body: "The yield class is an expectation from layer thickness. A pump test still decides the real yield.",
-      },
-      {
-        title: "Every terrain",
-        body: "The rock-type thresholds are tuned for basement terrain in Nigeria. Other regions need calibration.",
-      },
-    ],
-  },
-} as const;
-
-/* ----------------------------------------------------------------- monitor page */
-
-export type Risk = "low" | "medium" | "high";
 
 export const monitorPage = {
-  intro: {
-    eyebrow: "Geotek Monitor",
-    title: "The national picture, on one dashboard.",
-    lede: "The Geotek Monitor is the National Water Intelligence System. This page is a tour of it. Every panel below is a static preview with sample data.",
-    liveNote: "The live dashboard runs at",
-  },
-  tour: {
-    eyebrow: "Feature tour",
-    title: "What you will find on the dashboard",
-  },
-  mapCaption: "Stylized map with sample markers. It is not a live view.",
-  riskLabels: { low: "Low risk", medium: "Medium risk", high: "High risk" },
+  title: "Geotek Monitor",
+  eyebrow: "Cloud platform",
+  lede: "Full-chain water intelligence in one place.",
+  intro:
+    "Geotek Monitor is our AI-enabled water intelligence system. It combines hydro-climatic data, groundwater exploration analytics, infrastructure monitoring and community feedback so agencies and crews can see risk early and keep water points online.",
   features: [
     {
-      id: "states",
-      title: "State Navigator",
-      body: "Every state is listed with a risk level and an uptime figure, so you can see at a glance where water points are struggling.",
+      title: "Live sites and alerts",
+      body: "View monitored water points, uptime, contamination risk and high-stress alerts on a shared map and dashboard.",
     },
     {
-      id: "insights",
-      title: "AI Insights",
-      body: "A feed of predictions and alerts: contamination risk, water scarcity forecasts, maintenance that is due, and community impact.",
+      title: "Groundwater to infrastructure",
+      body: "Connect aquifer sustainability insights with sensor telemetry from boreholes, kiosks and school systems.",
     },
     {
-      id: "summary",
-      title: "Summary strip",
-      body: "Four headline figures for the country: Water Quality Index, people served, system uptime, and daily water delivery, each with its recent change.",
-    },
-    {
-      id: "map",
-      title: "Map and satellite view",
-      body: "Water points and partner locations plotted on a map, with a satellite layer.",
-    },
-    {
-      id: "app",
-      title: "Community Android app",
-      body: "An Android app for the communities around each water point, available from the dashboard.",
-    },
-    {
-      id: "request",
-      title: "Request Data",
-      body: "Ask for water-point data straight from the dashboard.",
+      title: "Community and agency views",
+      body: "Community reports and technician tasks sit alongside ministry and partner dashboards.",
     },
   ],
-  /** Sample values for the preview panels. None of this is live data. */
-  sample: {
-    states: [
-      { name: "Adamawa", risk: "high", uptime: 76 },
-      { name: "Anambra", risk: "low", uptime: 95 },
-      { name: "Bauchi", risk: "medium", uptime: 81 },
-      { name: "Cross River", risk: "low", uptime: 90 },
-      { name: "Kano", risk: "medium", uptime: 85 },
-      { name: "Sokoto", risk: "high", uptime: 78 },
-    ] satisfies { name: string; risk: Risk; uptime: number }[],
-    insights: [
-      {
-        id: "turbidity",
-        level: "high",
-        title: "Turbidity rising",
-        body: "Three sites in one state show rising turbidity. Contamination risk flagged for the next 48 hours.",
-        time: "12 minutes ago",
-      },
-      {
-        id: "scarcity",
-        level: "medium",
-        title: "Water scarcity forecast",
-        body: "Groundwater levels are falling across one region. Early intervention recommended.",
-        time: "1 hour ago",
-      },
-      {
-        id: "maintenance",
-        level: "low",
-        title: "Maintenance queue",
-        body: "Five sites are due for maintenance in the next 7 days.",
-        time: "3 hours ago",
-      },
-      {
-        id: "impact",
-        level: "low",
-        title: "Community impact",
-        body: "More people gained water access in one state this week.",
-        time: "5 hours ago",
-      },
-    ] satisfies { id: string; level: Risk; title: string; body: string; time: string }[],
-    summary: [
-      { label: "Water Quality Index", value: "58 / 100", change: "-1.8%" },
-      { label: "People served", value: "12,400", change: "+8.1%" },
-      { label: "System uptime", value: "87%", change: "+0.3%" },
-      { label: "Daily water delivery", value: "310 m³", change: "+12.4%" },
-    ],
-    mapLayers: ["Map", "Satellite"],
-    app: { title: "Water point", status: "normal", badge: "2k downloads", platform: "Android" },
-    requestButton: "Request Data",
-  },
-  /** Names and screen-reader descriptions for the preview panels. */
-  panels: {
-    states: {
-      name: "State Navigator",
-      description: "A list of states, each with a risk level and an uptime percentage.",
-    },
-    insights: {
-      name: "AI Insights",
-      description:
-        "A feed of cards covering contamination risk, a water scarcity forecast, a maintenance queue, and community impact.",
-    },
-    summary: {
-      name: "Summary",
-      description:
-        "Four headline figures: Water Quality Index, people served, system uptime, and daily water delivery, each with a recent change.",
-    },
-    map: {
-      name: "Map",
-      description:
-        "A dotted map of Nigeria with markers colored by risk level, and a switch between map and satellite layers.",
-    },
-    app: {
-      name: "Community app",
-      description: "A phone showing a water point and its status, next to a downloads badge.",
-    },
-    request: {
-      name: "Request Data",
-      description: "A short request form with a Request Data button.",
-    },
-  },
-  closing: {
-    title: "The dashboard is live.",
-    body: "Explore the map and see current figures on the Monitor.",
-  },
-} as const;
-
-/* ----------------------------------------------------------------- company page */
-
-export const companyPage = {
-  intro: {
-    eyebrow: "Company",
-    title: "A water company that became an AI company.",
-    lede: "Geotek monitors handpumps, runs water kiosks, explores for groundwater, and drills boreholes in communities across Nigeria. That field work is where the AI gets its data.",
-  },
-  field: {
-    eyebrow: "Field operations",
-    title: "The work on the ground, and the agent that goes with it",
-    items: [
-      {
-        id: "handpumps",
-        title: "Handpump borehole monitoring",
-        body: "Sensors on handpumps report flow and handle movement.",
-        agent: "Handpump Agent",
-      },
-      {
-        id: "kiosks",
-        title: "Geotek water kiosks",
-        body: "Kiosks serve clean water to communities.",
-        agent: "Pump Agent",
-      },
-      {
-        id: "exploration",
-        title: "Groundwater exploration",
-        body: "Field teams run resistivity surveys to find water before anyone drills.",
-        agent: "Survey and Climate Agents",
-      },
-      {
-        id: "drilling",
-        title: "Borehole drilling and installation",
-        body: "Drilling follows the survey. The recommended station and depth tell the rig where to go.",
-        agent: "Survey and Report Agents",
-      },
-    ],
-    agentLabel: "Agent",
-  },
-  principles: {
-    eyebrow: "How Geotek builds AI",
-    title: "Three rules the agents follow",
-    items: [
-      {
-        title: "Numbers come from measurements",
-        body: "Flow, TDS, layer depths, and drill depth are measured or calculated. Language models write around them and never change them.",
-      },
-      {
-        title: "Missing is reported as missing",
-        body: "When a reading was not collected, the report says so. The agents do not guess a value or raise a false alarm.",
-      },
-      {
-        title: "Every status has a rule behind it",
-        body: "Each classification starts from a rule-based result, and that result is the fallback if a model fails.",
-      },
-    ],
-  },
-  partners: {
-    eyebrow: "Partners and press",
-    title: "Who Geotek works with",
-    items: [
-      {
-        id: "swarovski",
-        kind: "Partner",
-        name: "Swarovski Foundation",
-        body: "Geotek is partnered with the Swarovski Foundation.",
-      },
-      {
-        id: "bbc",
-        kind: "Press",
-        name: "BBC",
-        body: "Geotek's work has been featured by the BBC.",
-      },
-    ],
-  },
-} as const;
-
-/* ----------------------------------------------------------------- contact page */
-
-export const contactPage = {
-  intro: {
-    eyebrow: "Request a demo",
-    title: "Tell us what you run or fund.",
-    lede: "Three questions, so we know what to show you.",
-  },
-  fields: {
-    name: { label: "Name", error: "Enter your name." },
-    organization: { label: "Organization", error: "Enter your organization." },
-    interest: { label: "What do you want to see?" },
-  },
-  interests: [
-    { value: "agents", label: "Pump monitoring agents" },
-    { value: "survey", label: "Survey intelligence" },
-    { value: "monitor", label: "Geotek Monitor" },
-    { value: "partnership", label: "Partnership" },
+  actions: [
+    "Predictive fault alerts",
+    "Quality and scarcity forecasts",
+    "Technician work orders",
+    "Open data APIs for partners",
   ],
-  submit: "Request a demo",
-  success: {
-    title: "Form complete",
-    body: "This form is not connected to an inbox yet, so nothing was sent. Your answers stayed in this browser.",
-    reset: "Start again",
-  },
-  aside: {
-    title: "Prefer to look first?",
-    body: "The Monitor is live. Open it and explore the national picture.",
-  },
 } as const;
 
-/* ----------------------------------------------------------------------- footer */
-
-export const footer = {
-  line: "AI agents for water points and groundwater surveys.",
-  columns: [
-    {
-      title: "Product",
-      links: [
-        { label: "Agents", href: "/agents" },
-        { label: "Survey", href: "/survey" },
-        { label: "Monitor", href: "/monitor" },
-      ],
-    },
-    {
-      title: "Company",
-      links: [
-        { label: "Company", href: "/company" },
-        { label: "Request a demo", href: "/contact" },
-      ],
-    },
+export const sensorsPage = {
+  title: "Sensors",
+  lede: "Parameters Geotek Monitor uses across exploration, infrastructure and community workflows.",
+  parameters: [
+    "Flow rate",
+    "Pressure",
+    "Pump current",
+    "Turbidity",
+    "pH",
+    "Water-quality proxies",
+    "Runtime / downtime",
+    "Rainfall / soil moisture (satellite)",
+    "Pump-test yield",
+    "Groundwater anomaly proxies",
   ],
-  live: { title: "Live product", label: dashboardHost, href: dashboardUrl },
+} as const;
+
+export const graphGeneratorPage = {
+  title: "Dashboards",
+  lede: "Network resilience and decision-support views for communities, ministries and partners.",
+  body: "Advance from site telemetry to a national decision-support portal, linking real-time water data with ministries, NGOs and UNICEF/UNDP WASH frameworks. Explore live coverage at dashboard.geotekwater.com.",
 } as const;

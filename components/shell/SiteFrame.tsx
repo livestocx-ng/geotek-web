@@ -1,15 +1,17 @@
-import { PageEnter } from "@/components/motion/PageEnter";
-import { Footer } from "./Footer";
-import { Header } from "./Header";
+import { Footer } from "@/components/shell/Footer";
+import { Header } from "@/components/shell/Header";
 
-export function SiteFrame({ children }: { children: React.ReactNode }) {
+export function SiteFrame({
+  children,
+  onHero = false,
+}: {
+  children: React.ReactNode;
+  onHero?: boolean;
+}) {
   return (
     <>
-      <a className="skip-link" href="#content">
-        Skip to content
-      </a>
-      <Header />
-      <PageEnter>{children}</PageEnter>
+      <Header onHero={onHero} />
+      <main className="flex-1">{children}</main>
       <Footer />
     </>
   );
