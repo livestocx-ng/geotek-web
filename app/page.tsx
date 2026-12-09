@@ -16,7 +16,7 @@ export default function HomePage() {
       <Intro />
       <Steps />
       <Applications />
-      <Benefits />
+      {/* <Benefits /> */}
       <SetupCta />
       <Mission />
     </SiteFrame>

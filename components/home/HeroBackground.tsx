@@ -1,34 +1,14 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { Image } from "@mantine/core";
 
-const POSTER = "/media/hero-field-poster.jpg";
-const VIDEO = "/media/hero-field.mp4";
-
-const PLAYBACK_RATE = 0.25;
+const HERO_MEDIA = "/media/hero-field.webp";
 
 export function HeroBackground() {
   const rootRef = useRef<HTMLDivElement>(null);
   const planeRef = useRef<HTMLDivElement>(null);
   const dustRef = useRef<HTMLDivElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    const applyRate = () => {
-      video.playbackRate = PLAYBACK_RATE;
-    };
-
-    applyRate();
-    video.addEventListener("loadedmetadata", applyRate);
-    video.addEventListener("play", applyRate);
-    return () => {
-      video.removeEventListener("loadedmetadata", applyRate);
-      video.removeEventListener("play", applyRate);
-    };
-  }, []);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -92,18 +72,14 @@ export function HeroBackground() {
             transform: "translate3d(0,0,40px) rotateX(0deg) rotateY(0deg) scale(1.12)",
           }}
         >
-          <video
-            ref={videoRef}
-            className="absolute inset-0 size-full object-cover"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            poster={POSTER}
-          >
-            <source src={VIDEO} type="video/mp4" />
-          </video>
+          <Image
+            src={HERO_MEDIA}
+            alt=""
+            fit="cover"
+            w="100%"
+            h="100%"
+            className="absolute inset-0 size-full"
+          />
           <div
             className="absolute inset-0"
             style={{

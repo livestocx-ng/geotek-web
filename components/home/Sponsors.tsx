@@ -49,7 +49,55 @@ const logoLayouts: Record<
   },
 };
 
-const REPEAT_GROUPS = [0, 1, 2, 3] as const;
+const MARQUEE_GROUPS = [0, 1, 2, 3] as const;
+
+function rotateItems(list: readonly SponsorItem[], offset: number): SponsorItem[] {
+  if (list.length === 0) return [];
+  const start = ((offset % list.length) + list.length) % list.length;
+  return [...list.slice(start), ...list.slice(0, start)];
+}
+
+function MarqueeRow({
+  items,
+  groups,
+  reverse = false,
+  gapClassName,
+}: {
+  items: readonly SponsorItem[];
+  groups: readonly number[];
+  reverse?: boolean;
+  gapClassName: string;
+}) {
+  return (
+    <div
+      className={cn(
+        reverse ? "sponsors-marquee-track-reverse" : "sponsors-marquee-track",
+        "flex w-max items-center motion-reduce:w-full",
+      )}
+    >
+      {groups.map((groupIndex) => {
+        const isDuplicate = groupIndex > 0;
+        return (
+          <div
+            key={groupIndex}
+            aria-hidden={isDuplicate || undefined}
+            className={cn(
+              "flex shrink-0 items-center",
+              gapClassName,
+              isDuplicate
+                ? "motion-reduce:hidden"
+                : "motion-reduce:w-full motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:gap-x-10 motion-reduce:gap-y-6 motion-reduce:px-6",
+            )}
+          >
+            {items.map((item) => (
+              <SponsorLogo key={`${groupIndex}-${item.src}`} item={item} />
+            ))}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
 
 function shuffleSponsors(list: readonly SponsorItem[]): SponsorItem[] {
   const copy = [...list];
@@ -128,47 +176,58 @@ export function Sponsors() {
     return () => cancelAnimationFrame(frameId);
   }, []);
 
+  const mobileRows = [
+    rotateItems(items, 0),
+    rotateItems(items, 2),
+    rotateItems(items, 4),
+  ] as const;
+
   return (
     <section
       aria-label="Sponsors and partners"
-      className="border-b border-border bg-white py-8 sm:py-10"
+      className="relative overflow-hidden border-b border-border bg-white py-8 sm:py-10"
     >
-      <Container>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 left-0 z-10 w-14 bg-gradient-to-r from-white via-white/80 to-transparent sm:w-32"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 right-0 z-10 w-14 bg-gradient-to-l from-white via-white/80 to-transparent sm:w-32"
+      />
+
+      {/* <Container>
         <p className="text-center text-[11px] font-medium uppercase tracking-[0.16em] text-muted-foreground">
           {home.sponsors.eyebrow}
         </p>
-      </Container>
+      </Container> */}
 
-      <div className="sponsors-marquee relative mt-5 overflow-hidden sm:mt-6">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-white via-white/80 to-transparent sm:w-28"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-white via-white/80 to-transparent sm:w-28"
-        />
+      <div className="sponsors-marquee relative overflow-hidden">
 
-        <div className="sponsors-marquee-track flex w-max items-center motion-reduce:w-full">
-          {REPEAT_GROUPS.map((groupIndex) => {
-            const isDuplicate = groupIndex > 0;
-            return (
-              <div
-                key={groupIndex}
-                aria-hidden={isDuplicate || undefined}
-                className={cn(
-                  "flex shrink-0 items-center gap-12 pr-12 sm:gap-16 sm:pr-16",
-                  isDuplicate
-                    ? "motion-reduce:hidden"
-                    : "motion-reduce:w-full motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:gap-x-10 motion-reduce:gap-y-6 motion-reduce:px-6",
-                )}
-              >
-                {items.map((item) => (
-                  <SponsorLogo key={`${groupIndex}-${item.src}`} item={item} />
-                ))}
-              </div>
-            );
-          })}
+        {/* Mobile: 3 lines with all items — 1st and 3rd move left, middle moves right */}
+        <div className="flex flex-col gap-5 sm:hidden">
+          {mobileRows.map((rowItems, rowIndex) => (
+            <div
+              key={rowIndex}
+              className={rowIndex > 0 ? "motion-reduce:hidden" : undefined}
+            >
+              <MarqueeRow
+                items={rowItems}
+                groups={MARQUEE_GROUPS}
+                reverse={rowIndex === 1}
+                gapClassName="gap-10 pr-10"
+              />
+            </div>
+          ))}
+        </div>
+
+        {/* Desktop: single horizontal infinite carousel */}
+        <div className="hidden sm:block">
+          <MarqueeRow
+            items={items}
+            groups={MARQUEE_GROUPS}
+            gapClassName="gap-16 pr-16"
+          />
         </div>
       </div>
     </section>

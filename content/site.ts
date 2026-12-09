@@ -145,7 +145,7 @@ export const footer = {
       title: "Explore",
       links: [
         { label: "Monitoring systems", href: "/monitoring-systems" },
-        { label: "About", href: "/about" },
+        { label: "About", href: "/our-story" },
         { label: "Cases", href: "/case-studies" },
         // { label: "Monitor Login", href: dashboardUrl, external: true },
       ],
@@ -241,7 +241,7 @@ export const home = {
   mission: {
     title:
       "The goal is to secure Africa’s groundwater reserves and keep community water systems resilient.",
-    cta: { label: "About Geotek", href: "/about" },
+    cta: { label: "About Geotek", href: "/our-story" },
     secondary: { label: "Watch the documentary", href: documentaryUrl },
   },
 } as const;

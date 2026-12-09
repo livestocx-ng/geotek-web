@@ -6,9 +6,12 @@ import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 const images = [
-  "/media/applications/groundwater-exploration.jpg",
-  "/media/applications/infrastructure-monitoring.jpg",
-  "/media/applications/community-governance.jpg",
+  // "/media/applications/groundwater-exploration.jpg",
+  "/media/applications/image_rig_2.jpg",
+  // "/media/applications/infrastructure-monitoring.jpg",
+  "/media/applications/image_monitor.jpeg",
+  // "/media/applications/community-governance.jpg",
+  "/media/applications/image_children.jpg",
 ];
 
 export function Applications() {

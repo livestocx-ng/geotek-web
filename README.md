@@ -23,7 +23,7 @@ Open [http://127.0.0.1:3000](http://127.0.0.1:3000).
 | `/sensors` | Sensors matrix |
 | `/graph-generator` | Dashboards |
 | `/case-studies` | Cases index + detail |
-| `/about` | About |
+| `/our-story` | About |
 | `/contact-us` | Get in touch |
 
 Content lives in `content/site.ts`.

@@ -323,18 +323,35 @@ video {
   }
 }
 
+@keyframes sponsors-marquee-reverse {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 .sponsors-marquee-track {
-  animation: sponsors-marquee 36s linear infinite;
+  animation: sponsors-marquee 48s linear infinite;
+  will-change: transform;
+}
+
+.sponsors-marquee-track-reverse {
+  animation: sponsors-marquee-reverse 48s linear infinite;
   will-change: transform;
 }
 
 .sponsors-marquee:hover .sponsors-marquee-track,
-.sponsors-marquee:focus-within .sponsors-marquee-track {
+.sponsors-marquee:focus-within .sponsors-marquee-track,
+.sponsors-marquee:hover .sponsors-marquee-track-reverse,
+.sponsors-marquee:focus-within .sponsors-marquee-track-reverse {
   animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sponsors-marquee-track {
+  .sponsors-marquee-track,
+  .sponsors-marquee-track-reverse {
     animation: none;
   }
 }

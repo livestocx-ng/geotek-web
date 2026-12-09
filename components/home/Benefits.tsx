@@ -15,7 +15,8 @@ const icons = [
 ];
 
 const images = [
-  "/media/applications/groundwater-exploration.jpg",
+  // "/media/applications/groundwater-exploration.jpg",
+  "/media/applications/image_rig_3.jpg",
   "/media/applications/infrastructure-monitoring.jpg",
   "/media/applications/community-governance.jpg",
   "/media/applications/benefit-configurable.jpg",
