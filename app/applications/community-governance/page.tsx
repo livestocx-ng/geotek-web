@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
 import { products } from "@/content/site";
+import { createPageMetadata, shareImages } from "@/lib/seo";
 import { CommunityBody } from "@/components/applications/CommunityBody";
 import { CommunityHero } from "@/components/applications/CommunityHero";
 import { ProductCardGrid } from "@/components/products/ProductCard";
@@ -7,11 +7,13 @@ import { Container } from "@/components/ui/Container";
 import { MidCta } from "@/components/ui/MidCta";
 import { SiteFrame } from "@/components/shell/SiteFrame";
 
-export const metadata: Metadata = {
-  title: "Community and governance | Geotek",
+export const metadata = createPageMetadata({
+  title: "Community and governance",
   description:
     "Put communities, technicians and water agencies in the same loop, with reports, alerts and dashboards for equitable, local ownership.",
-};
+  path: "/applications/community-governance",
+  image: shareImages.community,
+});
 
 const related = products.filter((p) =>
   ["community-app", "field-water-systems"].includes(p.slug),

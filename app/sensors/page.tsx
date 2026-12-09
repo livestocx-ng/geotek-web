@@ -1,14 +1,16 @@
 import { products, sensorsPage } from "@/content/site";
+import { createPageMetadata } from "@/lib/seo";
 import { Applications } from "@/components/home/Applications";
 import { Container } from "@/components/ui/Container";
 import { MidCta } from "@/components/ui/MidCta";
 import { PageHero } from "@/components/ui/PageHero";
 import { SiteFrame } from "@/components/shell/SiteFrame";
 
-export const metadata = {
-  title: "Sensors | Geotek",
+export const metadata = createPageMetadata({
+  title: "Sensors",
   description: sensorsPage.lede,
-};
+  path: "/sensors",
+});
 
 function isIncluded(parameter: string, productParameters: readonly string[]) {
   return productParameters.some(

@@ -1,14 +1,16 @@
 import { dashboardUrl, graphGeneratorPage } from "@/content/site";
+import { createPageMetadata } from "@/lib/seo";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
 import { MidCta } from "@/components/ui/MidCta";
 import { PageHero } from "@/components/ui/PageHero";
 import { SiteFrame } from "@/components/shell/SiteFrame";
 
-export const metadata = {
-  title: "Dashboards | Geotek",
+export const metadata = createPageMetadata({
+  title: "Dashboards",
   description: graphGeneratorPage.lede,
-};
+  path: "/graph-generator",
+});
 
 export default function GraphGeneratorPage() {
   return (

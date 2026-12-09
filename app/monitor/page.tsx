@@ -1,4 +1,5 @@
 import { dashboardUrl, monitorPage, products } from "@/content/site";
+import { createPageMetadata } from "@/lib/seo";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
 import { MidCta } from "@/components/ui/MidCta";
@@ -6,10 +7,11 @@ import { PageHero } from "@/components/ui/PageHero";
 import { Applications } from "@/components/home/Applications";
 import { SiteFrame } from "@/components/shell/SiteFrame";
 
-export const metadata = {
-  title: "Geotek Monitor | Geotek",
+export const metadata = createPageMetadata({
+  title: "Geotek Monitor",
   description: monitorPage.intro,
-};
+  path: "/monitor",
+});
 
 export default function MonitorPage() {
   return (

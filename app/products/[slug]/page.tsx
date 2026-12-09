@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { applications, products } from "@/content/site";
+import { applicationShareImage, createPageMetadata } from "@/lib/seo";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
 import { MidCta } from "@/components/ui/MidCta";
@@ -18,10 +19,12 @@ export async function generateMetadata({
   const { slug } = await params;
   const product = products.find((item) => item.slug === slug);
   if (!product) return {};
-  return {
-    title: `${product.name} | Geotek`,
+  return createPageMetadata({
+    title: product.name,
     description: product.summary,
-  };
+    path: product.href,
+    image: applicationShareImage(product.applications[0]),
+  });
 }
 
 export default async function ProductPage({

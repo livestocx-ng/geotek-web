@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
 import { documentaryUrl, products } from "@/content/site";
+import { createPageMetadata, shareImages } from "@/lib/seo";
 import { MonitoringSystemsBody } from "@/components/products/MonitoringSystemsBody";
 import { MonitoringSystemsHero } from "@/components/products/MonitoringSystemsHero";
 import { ProductCardGrid } from "@/components/products/ProductCard";
@@ -7,11 +7,13 @@ import { MidCta } from "@/components/ui/MidCta";
 import { Container } from "@/components/ui/Container";
 import { SiteFrame } from "@/components/shell/SiteFrame";
 
-export const metadata: Metadata = {
-  title: "Monitoring systems | Geotek",
+export const metadata = createPageMetadata({
+  title: "Monitoring systems",
   description:
     "From survey intelligence to live telemetry, predictive alerts, and community reports: one Geotek Monitor chain for climate-resilient water access.",
-};
+  path: "/monitoring-systems",
+  image: shareImages.monitoringSystems,
+});
 
 export default function MonitoringSystemsPage() {
   return (

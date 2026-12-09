@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
 import { products } from "@/content/site";
+import { createPageMetadata, shareImages } from "@/lib/seo";
 import { GroundwaterBody } from "@/components/applications/GroundwaterBody";
 import { GroundwaterHero } from "@/components/applications/GroundwaterHero";
 import { ProductCardGrid } from "@/components/products/ProductCard";
@@ -7,11 +7,13 @@ import { Container } from "@/components/ui/Container";
 import { MidCta } from "@/components/ui/MidCta";
 import { SiteFrame } from "@/components/shell/SiteFrame";
 
-export const metadata: Metadata = {
-  title: "Groundwater exploration | Geotek",
+export const metadata = createPageMetadata({
+  title: "Groundwater exploration",
   description:
     "Survey intelligence that turns VES/ERT field tables into layers, yield class, and drill guidance, plus climate context and a written report.",
-};
+  path: "/applications/groundwater-exploration",
+  image: shareImages.groundwater,
+});
 
 const related = products.filter((p) =>
   ["aquifer-intelligence"].includes(p.slug),

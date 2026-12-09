@@ -1,3 +1,4 @@
+import { createPageMetadata, shareImages } from "@/lib/seo";
 import { CasesHero } from "@/components/impact/CasesHero";
 import { CasesList } from "@/components/impact/CasesList";
 import { Container } from "@/components/ui/Container";
@@ -5,11 +6,13 @@ import { MidCta } from "@/components/ui/MidCta";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SiteFrame } from "@/components/shell/SiteFrame";
 
-export const metadata = {
-  title: "Cases | Geotek",
+export const metadata = createPageMetadata({
+  title: "Cases",
   description:
     "Proof from Nigerian pilots, school WASH, documentary coverage, and public recognition: how Geotek Monitor performs where water access is climate-stressed.",
-};
+  path: "/impact",
+  image: shareImages.impact,
+});
 
 const findItems = [
   {

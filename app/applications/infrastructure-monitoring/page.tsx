@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
 import { products } from "@/content/site";
+import { createPageMetadata, shareImages } from "@/lib/seo";
 import { InfrastructureBody } from "@/components/applications/InfrastructureBody";
 import { InfrastructureHero } from "@/components/applications/InfrastructureHero";
 import { ProductCardGrid } from "@/components/products/ProductCard";
@@ -7,11 +7,13 @@ import { Container } from "@/components/ui/Container";
 import { MidCta } from "@/components/ui/MidCta";
 import { SiteFrame } from "@/components/shell/SiteFrame";
 
-export const metadata: Metadata = {
-  title: "Infrastructure monitoring | Geotek",
+export const metadata = createPageMetadata({
+  title: "Infrastructure monitoring",
   description:
     "Keep boreholes, water kiosks and community systems online with sensor telemetry and predictive maintenance.",
-};
+  path: "/applications/infrastructure-monitoring",
+  image: shareImages.infrastructure,
+});
 
 const related = products.filter((p) =>
   ["sensor-kits", "predictive-maintenance", "field-water-systems"].includes(p.slug),

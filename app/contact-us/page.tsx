@@ -1,12 +1,14 @@
 import { contact, contactPage } from "@/content/site";
+import { createPageMetadata } from "@/lib/seo";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { Container } from "@/components/ui/Container";
 import { SiteFrame } from "@/components/shell/SiteFrame";
 
-export const metadata = {
-  title: "Get in touch | Geotek",
+export const metadata = createPageMetadata({
+  title: "Get in touch",
   description: contactPage.lede,
-};
+  path: "/contact-us",
+});
 
 export default function ContactPage() {
   return (

@@ -1,5 +1,6 @@
 import { Image } from "@mantine/core";
 import { about } from "@/content/site";
+import { createPageMetadata, shareImages } from "@/lib/seo";
 import { AboutHero } from "@/components/our-story/AboutHero";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
@@ -8,10 +9,12 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SiteFrame } from "@/components/shell/SiteFrame";
 import { cn } from "@/lib/cn";
 
-export const metadata = {
-  title: "About | Geotek",
+export const metadata = createPageMetadata({
+  title: "About",
   description: about.lede,
-};
+  path: "/our-story",
+  image: shareImages.about,
+});
 
 export default function AboutPage() {
   return (
