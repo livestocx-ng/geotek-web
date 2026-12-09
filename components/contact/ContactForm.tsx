@@ -4,6 +4,7 @@ import { FormEvent, useState } from "react";
 import { contact, contactPage, social } from "@/content/site";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { SocialIcon } from "@/components/ui/SocialIcon";
 import { cn } from "@/lib/cn";
 
 type SubmitState = "idle" | "submitting" | "success" | "error";
@@ -153,16 +154,17 @@ export function ContactForm() {
                 <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                   Follow us
                 </dt>
-                <dd className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+                <dd className="mt-3 flex flex-wrap gap-3">
                   {social.map((item) => (
                     <a
                       key={item.label}
                       href={item.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-sm font-semibold text-foreground hover:text-text-interaction"
+                      aria-label={item.label}
+                      className="inline-flex size-11 items-center justify-center rounded-full border border-border text-foreground/70 transition-colors hover:border-foreground/30 hover:text-foreground"
                     >
-                      {item.label}
+                      <SocialIcon label={item.label} />
                     </a>
                   ))}
                 </dd>

@@ -150,6 +150,13 @@ export const footer = {
         // { label: "Monitor Login", href: dashboardUrl, external: true },
       ],
     },
+    {
+      title: "Legal",
+      links: [
+        { label: "Privacy Policy", href: "/privacy-policy" },
+        { label: "Terms of Service", href: "/terms-of-service" },
+      ],
+    },
   ],
 } as const;
 
@@ -160,7 +167,7 @@ export const home = {
       "AI-powered systems for groundwater exploration and water infrastructure monitoring climate-resilient water access for underserved communities.",
     cta: { label: "Explore Geotek Monitor", href: "/monitoring-systems" },
     stats: [
-      { value: "50+", label: "Pilot sites" },
+      { value: "25+", label: "Pilot sites" },
       { value: "30%+", label: "Downtime reduction" },
       { value: "1,000+", label: "Infrastructures" },
     ],

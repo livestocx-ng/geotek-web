@@ -123,7 +123,7 @@ export function CasesHero() {
                       className={cn(
                         "absolute inset-0 size-full",
                         isFront && !reduceMotion
-                          ? "cases-hero-breathe"
+                          ? "hero-image-drift"
                           : undefined,
                       )}
                     />

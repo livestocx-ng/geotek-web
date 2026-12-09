@@ -7,13 +7,13 @@ import { cn } from "@/lib/cn";
 
 const SLIDES = [
   {
-    src: "/media/applications/groundwater/borehole-1.jpg",
-    alt: "Truck-mounted water well drilling rig operating in rural Tanzania",
+    src: "/media/applications/groundwater/hero_1.jpg",
+    alt: "Geologists in the field conducting a VES/ERT survey(In picture Joshua Ichor)",
   },
-  {
-    src: "/media/applications/groundwater/borehole-2.jpg",
-    alt: "Borehole drilling rig staged on arid ground with casing pipe stack",
-  }
+  // {
+  //   src: "/media/applications/groundwater/borehole-2.jpg",
+  //   alt: "Borehole drilling rig staged on arid ground with casing pipe stack",
+  // }
   // {
   //   src: "/media/applications/groundwater/borehole-3.jpg",
   //   alt: "ADMT groundwater detector showing subsurface resistivity imaging",
@@ -55,7 +55,7 @@ export function GroundwaterHero() {
             h="100%"
             className={cn(
               "absolute inset-0 size-full transition-opacity duration-[1400ms] ease-in-out",
-              index === active ? "opacity-100" : "opacity-0",
+              index === active ? "hero-image-drift opacity-100" : "opacity-0",
             )}
           />
         ))}
@@ -87,7 +87,7 @@ export function GroundwaterHero() {
           written report under changing climate conditions.
         </p>
 
-        <div className="gw-fade gw-fade-delay-4 mt-8 flex items-center gap-2 sm:mt-10" aria-hidden>
+        {/* <div className="gw-fade gw-fade-delay-4 mt-8 flex items-center gap-2 sm:mt-10" aria-hidden>
           {SLIDES.map((slide, index) => (
             <button
               key={slide.src}
@@ -102,7 +102,7 @@ export function GroundwaterHero() {
               )}
             />
           ))}
-        </div>
+        </div> */}
       </Container>
 
       <span className="sr-only" aria-live="polite">

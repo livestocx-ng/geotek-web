@@ -14,6 +14,8 @@ const paths = [
   "/sensors",
   "/graph-generator",
   "/contact-us",
+  "/privacy-policy",
+  "/terms-of-service",
   ...products.map((product) => product.href),
 ];
 

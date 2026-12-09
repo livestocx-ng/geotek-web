@@ -26,7 +26,7 @@ const layers = [
     title: "Own and govern",
     products: "Geotek Water App",
     body: "Residents report outages and quality concerns; local technicians receive guided tasks agencies can see.",
-    src: "/media/applications/community/community-reports.jpg",
+    src: "/media/applications/community/community_2.jpg",
     alt: "Community members engaging around a local water point",
     href: "/applications/community-governance",
     linkLabel: "Community and governance",

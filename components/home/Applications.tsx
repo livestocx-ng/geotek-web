@@ -11,7 +11,8 @@ const images = [
   // "/media/applications/infrastructure-monitoring.jpg",
   "/media/applications/image_monitor.jpeg",
   // "/media/applications/community-governance.jpg",
-  "/media/applications/image_children.jpg",
+  // "/media/applications/image_children.jpg",
+  "/media/applications/image_community.jpg",
 ];
 
 export function Applications() {

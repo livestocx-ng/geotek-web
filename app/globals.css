@@ -260,23 +260,44 @@ video {
   }
 }
 
-@keyframes community-hero-ken {
+@keyframes hero-image-drift {
   from {
-    transform: scale(1.08);
+    transform: scale(1.06) translate3d(0, 0, 0);
   }
   to {
-    transform: scale(1);
+    transform: scale(1.14) translate3d(-2.2%, -1.4%, 0);
   }
 }
 
-.community-hero-ken {
-  animation: community-hero-ken 18s ease-out forwards;
+@keyframes hero-image-drift-alt {
+  from {
+    transform: scale(1.08) translate3d(1.4%, -0.4%, 0);
+  }
+  to {
+    transform: scale(1.15) translate3d(-1.2%, 1.6%, 0);
+  }
+}
+
+.hero-image-drift,
+.hero-image-drift-alt {
+  transform-origin: center;
+  will-change: transform;
+}
+
+.hero-image-drift {
+  animation: hero-image-drift 28s ease-in-out infinite alternate;
+}
+
+.hero-image-drift-alt {
+  animation: hero-image-drift-alt 32s ease-in-out infinite alternate;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .community-hero-ken {
+  .hero-image-drift,
+  .hero-image-drift-alt {
     animation: none;
-    transform: scale(1);
+    transform: none;
+    will-change: auto;
   }
 }
 
@@ -293,25 +314,6 @@ video {
     );
   background-size: 72px 72px;
   mask-image: radial-gradient(ellipse 70% 60% at 70% 45%, #000 20%, transparent 75%);
-}
-
-@keyframes cases-hero-breathe {
-  from {
-    transform: scale(1);
-  }
-  to {
-    transform: scale(1.045);
-  }
-}
-
-.cases-hero-breathe {
-  animation: cases-hero-breathe 4.2s ease-in-out alternate infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cases-hero-breathe {
-    animation: none;
-  }
 }
 
 @keyframes sponsors-marquee {

@@ -1,14 +1,33 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { Image } from "@mantine/core";
 
-const HERO_MEDIA = "/media/hero-field.webp";
+const HERO_VIDEO = "/media/hero-field-slow.mov";
+const HERO_POSTER = "/media/hero-field-poster.jpg";
 
 export function HeroBackground() {
   const rootRef = useRef<HTMLDivElement>(null);
   const planeRef = useRef<HTMLDivElement>(null);
   const dustRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => {
+      if (media.matches) {
+        video.pause();
+        return;
+      }
+      video.play().catch(() => undefined);
+    };
+
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -72,14 +91,18 @@ export function HeroBackground() {
             transform: "translate3d(0,0,40px) rotateX(0deg) rotateY(0deg) scale(1.12)",
           }}
         >
-          <Image
-            src={HERO_MEDIA}
-            alt=""
-            fit="cover"
-            w="100%"
-            h="100%"
-            className="absolute inset-0 size-full"
-          />
+          <video
+            ref={videoRef}
+            className="absolute inset-0 size-full object-cover"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            poster={HERO_POSTER}
+          >
+            <source src={HERO_VIDEO} type="video/mp4" />
+          </video>
           <div
             className="absolute inset-0"
             style={{

@@ -10,10 +10,10 @@ const SLIDES = [
     src: "/media/applications/infrastructure/motherboard-wires.jpg",
     alt: "Close-up of a circuit board with attached sensor wiring",
   },
-  {
-    src: "/media/applications/infrastructure/electronics-sensor.jpg",
-    alt: "Close-up of electronic monitoring equipment and connectors",
-  },
+  // {
+  //   src: "/media/applications/infrastructure/electronics-sensor.jpg",
+  //   alt: "Close-up of electronic monitoring equipment and connectors",
+  // },
 ] as const;
 
 const SIGNALS = ["Flow", "Pressure", "Pump current", "Uptime"] as const;
@@ -52,10 +52,10 @@ export function InfrastructureHero() {
             w="100%"
             h="100%"
             className={cn(
-              "absolute inset-0 size-full origin-center transition-[opacity,transform] duration-[1600ms] ease-in-out",
+              "absolute inset-0 size-full transition-opacity duration-[1600ms] ease-in-out",
               index === active
-                ? "scale-100 opacity-100"
-                : "scale-[1.04] opacity-0",
+                ? "hero-image-drift-alt opacity-100"
+                : "opacity-0",
             )}
           />
         ))}
@@ -86,7 +86,7 @@ export function InfrastructureHero() {
           telemetry and predictive maintenance.
         </p>
 
-        <ul className="gw-fade gw-fade-delay-4 mt-6 flex flex-wrap gap-x-4 gap-y-2 sm:mt-8 sm:gap-x-5">
+        {/* <ul className="gw-fade gw-fade-delay-4 mt-6 flex flex-wrap gap-x-4 gap-y-2 sm:mt-8 sm:gap-x-5">
           {SIGNALS.map((signal) => (
             <li
               key={signal}
@@ -112,7 +112,7 @@ export function InfrastructureHero() {
               )}
             />
           ))}
-        </div>
+        </div> */}
       </Container>
 
       <span className="sr-only" aria-live="polite">

@@ -23,7 +23,7 @@ export function CommunityHero() {
           fit="cover"
           w="100%"
           h="100%"
-          className="community-hero-ken absolute inset-0 size-full origin-center"
+          className="hero-image-drift absolute inset-0 size-full"
         />
       </div>
 
@@ -52,7 +52,7 @@ export function CommunityHero() {
           loop, with reports, alerts and dashboards for equitable, local ownership.
         </p>
 
-        <ul className="gw-fade gw-fade-delay-4 mt-6 flex flex-wrap gap-x-4 gap-y-2 sm:mt-8 sm:gap-x-5">
+        {/* <ul className="gw-fade gw-fade-delay-4 mt-6 flex flex-wrap gap-x-4 gap-y-2 sm:mt-8 sm:gap-x-5">
           {SIGNALS.map((signal) => (
             <li
               key={signal}
@@ -61,7 +61,7 @@ export function CommunityHero() {
               {signal}
             </li>
           ))}
-        </ul>
+        </ul> */}
       </Container>
 
       <span className="sr-only">{HERO.alt}</span>

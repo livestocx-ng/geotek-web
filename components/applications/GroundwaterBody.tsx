@@ -205,7 +205,7 @@ export function GroundwaterBody() {
           <figure className="overflow-hidden rounded-xl border border-border shadow-[var(--shadow-soft)]">
             <div className="relative aspect-[16/10] w-full">
               <Image
-                src="/media/applications/groundwater/field-drill-crew.jpg"
+                src="/media/applications/groundwater/borehole.jpeg"
                 alt="Field crew observing a truck-mounted borehole drilling rig in dry terrain"
                 fit="cover"
                 w="100%"

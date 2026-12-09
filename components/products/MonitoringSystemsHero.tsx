@@ -1,7 +1,16 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { Image } from "@mantine/core";
 import { Container } from "@/components/ui/Container";
+
+/** Flip to `false` to restore the monitoring systems hero video. */
+const useImage = true;
+
+const IMAGE = {
+  src: "/media/applications/community.jpg",
+  alt: "Geotek team and community members collecting water at a borehole pump",
+} as const;
 
 const VIDEO = "/media/products/monitoring-systems-hero.mp4";
 const POSTER = "/media/products/monitoring-systems-hero-poster.jpg";
@@ -10,6 +19,8 @@ export function MonitoringSystemsHero() {
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
+    if (useImage) return;
+
     const video = videoRef.current;
     if (!video) return;
 
@@ -30,18 +41,29 @@ export function MonitoringSystemsHero() {
   return (
     <section className="relative isolate flex h-[100svh] min-h-[100svh] items-end overflow-hidden bg-[#071d29]">
       <div className="absolute inset-0" aria-hidden>
-        <video
-          ref={videoRef}
-          className="absolute inset-0 size-full object-cover"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          poster={POSTER}
-        >
-          <source src={VIDEO} type="video/mp4" />
-        </video>
+        {useImage ? (
+          <Image
+            src={IMAGE.src}
+            alt=""
+            fit="cover"
+            w="100%"
+            h="100%"
+            className="hero-image-drift-alt absolute inset-0 size-full"
+          />
+        ) : (
+          <video
+            ref={videoRef}
+            className="absolute inset-0 size-full object-cover"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            poster={POSTER}
+          >
+            <source src={VIDEO} type="video/mp4" />
+          </video>
+        )}
       </div>
 
       <div
@@ -72,7 +94,9 @@ export function MonitoringSystemsHero() {
       </Container>
 
       <span className="sr-only">
-        Close-up of an electronic sensor board used in water infrastructure monitoring
+        {useImage
+          ? IMAGE.alt
+          : "Close-up of an electronic sensor board used in water infrastructure monitoring"}
       </span>
     </section>
   );
