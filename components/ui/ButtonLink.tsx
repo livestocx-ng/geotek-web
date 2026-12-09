@@ -20,6 +20,7 @@ type Props = {
   style?: React.CSSProperties;
   external?: boolean;
   arrow?: boolean;
+  onClick?: () => void;
 };
 
 export function ButtonLink({
@@ -30,6 +31,7 @@ export function ButtonLink({
   style,
   external,
   arrow,
+  onClick,
 }: Props) {
   const classes = cn(
     "group inline-flex max-w-full items-center justify-center gap-2 whitespace-normal text-center rounded-full text-sm font-semibold cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring",
@@ -69,6 +71,7 @@ export function ButtonLink({
         style={style}
         target="_blank"
         rel="noopener noreferrer"
+        onClick={onClick}
       >
         {content}
       </a>
@@ -76,7 +79,7 @@ export function ButtonLink({
   }
 
   return (
-    <Link href={href} className={classes} style={style}>
+    <Link href={href} className={classes} style={style} onClick={onClick}>
       {content}
     </Link>
   );

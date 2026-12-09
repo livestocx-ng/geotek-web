@@ -2,6 +2,7 @@ import { brand } from "@/content/site";
 import { createPageMetadata, shareImages } from "@/lib/seo";
 import { Applications } from "@/components/home/Applications";
 import { Benefits } from "@/components/home/Benefits";
+import { Documentary } from "@/components/home/Documentary";
 import { Hero } from "@/components/home/Hero";
 import { Intro } from "@/components/home/Intro";
 import { Mission } from "@/components/home/Mission";
@@ -22,6 +23,7 @@ export default function HomePage() {
     <SiteFrame onHero>
       <Hero />
       <Sponsors />
+      <Documentary />
       <Intro />
       <Steps />
       <Applications />

@@ -43,7 +43,7 @@ export function GroundwaterHero() {
   }, [reduceMotion]);
 
   return (
-    <section className="relative isolate flex h-[100svh] min-h-[100svh] items-end overflow-hidden bg-[oklch(19.956%_0.039315_228.96)]">
+    <section className="relative isolate flex h-[100svh] min-h-[100svh] items-center overflow-hidden bg-[oklch(19.956%_0.039315_228.96)]">
       <div className="absolute inset-0" aria-hidden>
         {SLIDES.map((slide, index) => (
           <Image
@@ -65,7 +65,7 @@ export function GroundwaterHero() {
         className="absolute inset-0"
         style={{
           background:
-            "linear-gradient(105deg, color-mix(in oklab, oklch(16% 0.04 230) 78%, transparent) 0%, color-mix(in oklab, oklch(18% 0.05 230) 45%, transparent) 48%, color-mix(in oklab, oklch(20% 0.05 220) 28%, transparent) 100%)",
+            "linear-gradient(250deg, color-mix(in oklab, oklch(16% 0.04 230) 82%, transparent) 0%, color-mix(in oklab, oklch(18% 0.05 230) 48%, transparent) 42%, color-mix(in oklab, oklch(20% 0.05 220) 12%, transparent) 100%)",
         }}
       />
       <div
@@ -77,15 +77,17 @@ export function GroundwaterHero() {
         aria-hidden
       />
 
-      <Container className="relative z-10 w-full pb-12 pt-28 sm:pb-20 sm:pt-32">
-        <h1 className="gw-fade gw-fade-delay-2 mt-3 max-w-3xl text-balance font-display text-3xl font-bold leading-[1.05] tracking-tight text-white sm:mt-4 sm:text-5xl md:text-6xl">
-          Groundwater exploration
-        </h1>
-        <p className="gw-fade gw-fade-delay-3 mt-4 max-w-2xl text-base leading-relaxed text-white/80 sm:mt-5 sm:text-lg">
-          Survey intelligence that turns a VES/ERT field table into layers,
-          yield class, and drill guidance, then adds climate context and a
-          written report under changing climate conditions.
-        </p>
+      <Container className="relative z-10 w-full pt-16">
+        <div className="ml-auto w-full max-w-[45%] text-right">
+          <h1 className="gw-fade gw-fade-delay-2 font-display text-3xl font-bold leading-[1.05] tracking-tight text-white sm:text-5xl md:text-6xl">
+            Groundwater exploration
+          </h1>
+          <p className="gw-fade gw-fade-delay-3 mt-4 text-base leading-relaxed text-white/80 sm:mt-5 sm:text-lg">
+            Survey intelligence that turns a VES/ERT field table into layers,
+            yield class, and drill guidance, then adds climate context and a
+            written report under changing climate conditions.
+          </p>
+        </div>
 
         {/* <div className="gw-fade gw-fade-delay-4 mt-8 flex items-center gap-2 sm:mt-10" aria-hidden>
           {SLIDES.map((slide, index) => (

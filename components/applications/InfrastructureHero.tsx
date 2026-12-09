@@ -7,9 +7,13 @@ import { cn } from "@/lib/cn";
 
 const SLIDES = [
   {
-    src: "/media/applications/infrastructure/motherboard-wires.jpg",
-    alt: "Close-up of a circuit board with attached sensor wiring",
-  },
+    src: "/media/applications/infrastructure/geotek-monitor.jpg",
+    alt: "Geotek Monitor hardware installed on a borehole head.",
+  }
+  // {
+  //   src: "/media/applications/infrastructure/motherboard-wires.jpg",
+  //   alt: "Close-up of a circuit board with attached sensor wiring",
+  // },
   // {
   //   src: "/media/applications/infrastructure/electronics-sensor.jpg",
   //   alt: "Close-up of electronic monitoring equipment and connectors",
@@ -52,10 +56,8 @@ export function InfrastructureHero() {
             w="100%"
             h="100%"
             className={cn(
-              "absolute inset-0 size-full transition-opacity duration-[1600ms] ease-in-out",
-              index === active
-                ? "hero-image-drift-alt opacity-100"
-                : "opacity-0",
+              "absolute inset-0 size-full object-cover object-center transition-opacity duration-[1600ms] ease-in-out",
+              index === active ? "opacity-100" : "opacity-0",
             )}
           />
         ))}

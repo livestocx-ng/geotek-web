@@ -1,8 +1,9 @@
 "use client";
 
+import { GanttChart24Regular } from "@fluentui/react-icons";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { nav } from "@/content/site";
+import { dashboardUrl, nav } from "@/content/site";
 import { BrandLogo } from "@/components/shell/BrandLogo";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { cn } from "@/lib/cn";
@@ -120,13 +121,15 @@ export function Header({ onHero = false }: { onHero?: boolean }) {
             </a>
           ) : null}
           <ButtonLink
-            href={nav.contact.href}
+            href={dashboardUrl}
+            external
             className="hidden border-transparent !text-white shadow-none hover:opacity-90 sm:inline-flex"
             style={{
               background: "linear-gradient(135deg, #0b4f6c, #1578a8)",
             }}
           >
-            {nav.contact.label}
+            <GanttChart24Regular className="size-4 shrink-0" />
+            Open Monitor
           </ButtonLink>
           {/* <button
             type="button"
@@ -191,8 +194,14 @@ export function Header({ onHero = false }: { onHero?: boolean }) {
                 {loginNav.label}
               </a>
             ) : null}
-            <ButtonLink href={nav.contact.href} className="mt-2 w-full">
-              {nav.contact.label}
+            <ButtonLink
+              href={dashboardUrl}
+              external
+              className="mt-2 w-full"
+              onClick={() => setOpen(false)}
+            >
+              <GanttChart24Regular className="size-4 shrink-0" />
+              Open Monitor
             </ButtonLink>
           </div>
         </div>

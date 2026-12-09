@@ -45,7 +45,7 @@ export function GroundwaterBody() {
       <section className="relative isolate flex min-h-[320px] items-center overflow-hidden bg-[oklch(22%_0.04_55)] py-14 sm:min-h-[400px] sm:py-20 lg:py-24">
         <div className="absolute inset-0 overflow-hidden" aria-hidden>
           <Image
-            src="/media/langtang-water-denied.jpg"
+            src="/media/applications/groundwater/drought-kaduna.jpg"
             alt=""
             fit="cover"
             w="100%"
@@ -167,8 +167,8 @@ export function GroundwaterBody() {
             <figure className="overflow-hidden rounded-xl border border-border bg-card shadow-[var(--shadow-soft)]">
               <div className="relative aspect-[4/3] w-full bg-secondary">
                 <Image
-                  src="/media/applications/groundwater/survey-deliverables.jpg"
-                  alt="Illustrative geoelectric cross-section showing interpreted resistivity layers by depth and station"
+                  src="/media/applications/groundwater/survey-deliverables-ert-3d.png"
+                  alt="Illustrative 3D ERT resistivity volume with intersecting slices colored by log10 resistivity in ohm-metres"
                   fit="contain"
                   w="100%"
                   h="100%"
@@ -176,7 +176,7 @@ export function GroundwaterBody() {
                 />
               </div>
               <figcaption className="border-t border-border px-5 py-4 text-sm text-muted-foreground">
-                Illustrative geoelectric section. Layer values and drill guidance in a
+                Illustrative 3D ERT resistivity volume. Layer values and drill guidance in a
                 Geotek survey come from the resistivity engine applied to your field
                 table, not from this example figure.
               </figcaption>

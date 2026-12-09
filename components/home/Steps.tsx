@@ -7,7 +7,7 @@ export function Steps() {
     <section className="bg-secondary py-14 sm:py-20 lg:py-24">
       <Container>
         <SectionHeading title={home.steps.title} />
-        <div className="mt-10 grid items-center gap-10 sm:mt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:gap-16">
+        <div className="mt-10 grid items-center gap-10 sm:mt-14 lg:grid-cols-[minmax(0,1fr)_45%] lg:items-center lg:gap-12">
           <ol>
             {home.steps.items.map((step, index) => {
               const isLast = index === home.steps.items.length - 1;
@@ -33,33 +33,156 @@ export function Steps() {
             })}
           </ol>
 
-          <div className="overflow-hidden rounded-xl border border-border bg-card shadow-[var(--shadow-soft)]">
-            <div className="flex items-center gap-2 border-b border-border bg-secondary px-4 py-3">
-              <span className="size-2.5 rounded-full bg-[var(--brand-red)]" />
-              <span className="size-2.5 rounded-full bg-[var(--brand-yellow)]" />
-              <span className="size-2.5 rounded-full bg-[var(--brand-green)]" />
-              <span className="ml-2 text-xs text-muted-foreground">Monitor · Fleet</span>
-            </div>
-            <div className="grid gap-4 p-5 sm:grid-cols-2">
-              {["Interval 15 min", "GPS locked", "12 units online", "Alerts armed"].map(
-                (label) => (
-                  <div
-                    key={label}
-                    className="rounded-xl border border-border bg-secondary/70 p-4"
-                  >
-                    <div className="mb-3 h-2 w-16 rounded bg-border" />
-                    <div className="h-8 rounded-lg bg-gradient-to-r from-sky/40 to-teal/50" />
-                    <p className="mt-3 text-sm font-medium text-foreground">{label}</p>
-                  </div>
-                ),
-              )}
-            </div>
-            <p className="border-t border-border px-5 py-4 text-sm text-muted-foreground">
-              {home.steps.caption}
-            </p>
-          </div>
+          <MonitorPreview caption={home.steps.caption} />
         </div>
       </Container>
     </section>
+  );
+}
+
+const metrics = [
+  { label: "pH", value: "6.9", tone: "text-emerald-600" },
+  { label: "Turbidity", value: "0.5", tone: "text-emerald-600" },
+  { label: "Chlorine", value: "0.7", tone: "text-amber-500" },
+] as const;
+
+const facts = [
+  { label: "Pump type", value: "Motorized" },
+  { label: "Health risk", value: "Low", pill: true },
+  { label: "Contamination", value: "0.15" },
+  { label: "Water scarcity", value: "No", pill: true },
+  { label: "People served", value: "31,500" },
+] as const;
+
+function MonitorPreview({ caption }: { caption: string }) {
+  return (
+    <div className="w-full overflow-hidden rounded-xl border border-border bg-card shadow-[var(--shadow-soft)]">
+      <div className="flex items-center gap-1.5 border-b border-border bg-secondary px-3 py-2">
+        <span className="size-2 rounded-full bg-[var(--brand-red)]" />
+        <span className="size-2 rounded-full bg-[var(--brand-yellow)]" />
+        <span className="size-2 rounded-full bg-[var(--brand-green)]" />
+        <span className="ml-1.5 text-[11px] text-muted-foreground">Monitor · Plateau</span>
+      </div>
+
+      <div className="px-3.5 py-3.5">
+        <div className="flex items-start justify-between gap-2">
+          <p className="text-sm font-semibold tracking-tight">Borehole · Plateau State</p>
+          <span className="shrink-0 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold tracking-[0.08em] text-emerald-700">
+            OPTIMAL
+          </span>
+        </div>
+
+        <dl className="mt-3 grid grid-cols-3 gap-1">
+          {metrics.map((metric) => (
+            <div key={metric.label} className="text-center">
+              <dt className="text-[11px] text-muted-foreground">{metric.label}</dt>
+              <dd className={`mt-0.5 font-display text-lg font-semibold tabular-nums ${metric.tone}`}>
+                {metric.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+
+        <dl className="mt-3 grid gap-x-3 gap-y-1.5">
+          {facts.map((fact) => (
+            <div key={fact.label} className="flex items-center justify-between gap-3 text-xs">
+              <dt className="text-muted-foreground">{fact.label}</dt>
+              <dd className="font-semibold tabular-nums text-foreground">
+                {"pill" in fact && fact.pill ? (
+                  <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700">
+                    {fact.value}
+                  </span>
+                ) : (
+                  fact.value
+                )}
+              </dd>
+            </div>
+          ))}
+        </dl>
+
+        <div className="mt-3 rounded-xl bg-[color-mix(in_oklab,var(--brand-interaction)_8%,white)] px-3 py-2.5">
+          <p className="flex items-center gap-1.5 text-xs font-semibold text-primary">
+            <PinIcon />
+            Location & infrastructure
+          </p>
+          <dl className="mt-2 grid gap-2 text-xs">
+            <div>
+              <dt className="text-muted-foreground">Coordinates</dt>
+              <dd className="mt-0.5 font-medium tabular-nums text-foreground">9.652746, 9.032604</dd>
+            </div>
+            <div>
+              <dt className="text-muted-foreground">Infrastructure</dt>
+              <dd className="mt-0.5 font-medium text-foreground">Borehole</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div className="mt-3 grid gap-1.5">
+          <PreviewAction icon={<TrendIcon />}>Show flow rate analysis</PreviewAction>
+          <PreviewAction icon={<DropIcon />}>Show water quality analysis</PreviewAction>
+        </div>
+      </div>
+
+      <p className="border-t border-border px-3.5 py-2.5 text-xs leading-relaxed text-muted-foreground">
+        {caption}
+      </p>
+    </div>
+  );
+}
+
+function PreviewAction({ icon, children }: { icon: React.ReactNode; children: string }) {
+  return (
+    <div className="flex items-center justify-center gap-1.5 rounded-lg bg-button-fill px-3 py-2 text-xs font-semibold text-primary-foreground">
+      {icon}
+      {children}
+    </div>
+  );
+}
+
+function PinIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden className="shrink-0">
+      <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="1.75" />
+      <path
+        d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+function TrendIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden className="shrink-0">
+      <path
+        d="M4 16.5 9.2 11l3.1 3.1L20 7"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M14.5 7H20v5.5"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function DropIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden className="shrink-0">
+      <path
+        d="M12 3.5S6.5 9.2 6.5 13.6a5.5 5.5 0 0 0 11 0C17.5 9.2 12 3.5 12 3.5Z"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinejoin="round"
+      />
+    </svg>
   );
 }

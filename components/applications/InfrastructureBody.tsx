@@ -181,12 +181,12 @@ export function InfrastructureBody() {
             </ol>
           </div>
 
-          <figure className="overflow-hidden">
-            <div className="relative aspect-[5/4] w-full sm:aspect-[16/11]">
+          <figure className="overflow-hidden rounded-xl border border-white/10 bg-white shadow-[var(--shadow-soft)]">
+            <div className="relative aspect-[5/2] w-full">
               <Image
-                src="/media/applications/infrastructure/electronics-sensor.jpg"
-                alt="Close-up of electronic monitoring equipment and connectors"
-                fit="cover"
+                src="/media/applications/infrastructure/flow-rate-analysis.jpg"
+                alt="Flow rate analysis chart for Plateau Borehole 146 from Geotek Monitor"
+                fit="contain"
                 w="100%"
                 h="100%"
                 className="absolute inset-0 size-full"

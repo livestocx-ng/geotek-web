@@ -45,9 +45,9 @@ export default async function ProductPage({
       <section className="bg-background pt-28 pb-12 sm:pt-36 sm:pb-16">
         <Container>
           <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-            <span className="rounded-full border border-border bg-secondary px-3 py-1 text-xs font-semibold text-muted-foreground">
+            {/* <span className="rounded-full border border-border bg-secondary px-3 py-1 text-xs font-semibold text-muted-foreground">
               {product.badge}
-            </span>
+            </span> */}
             {relatedApps.map((app) => (
               <Link
                 key={app.slug}
