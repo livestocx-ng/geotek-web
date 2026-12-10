@@ -4,6 +4,7 @@ import { Applications } from "@/components/home/Applications";
 import { Container } from "@/components/ui/Container";
 import { MidCta } from "@/components/ui/MidCta";
 import { PageHero } from "@/components/ui/PageHero";
+import { Reveal, RevealItem } from "@/components/ui/Reveal";
 import { SiteFrame } from "@/components/shell/SiteFrame";
 
 export const metadata = createPageMetadata({
@@ -32,9 +33,10 @@ export default function SensorsPage() {
       <section className="bg-background pb-14 sm:pb-20">
         <Container>
           <div className="grid gap-4 md:hidden">
-            {products.map((product) => (
-              <article
+            {products.map((product, index) => (
+              <RevealItem
                 key={product.slug}
+                index={index}
                 className="rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-soft)]"
               >
                 <h2 className="font-display text-lg font-semibold">{product.name}</h2>
@@ -60,42 +62,44 @@ export default function SensorsPage() {
                     );
                   })}
                 </ul>
-              </article>
+              </RevealItem>
             ))}
           </div>
 
-          <div className="hidden overflow-x-auto rounded-3xl border border-border bg-card shadow-[var(--shadow-soft)] md:block">
-            <table className="min-w-full text-left text-sm">
-              <thead className="bg-secondary text-foreground">
-                <tr>
-                  <th className="px-4 py-4 font-semibold">Parameter</th>
-                  {products.map((product) => (
-                    <th key={product.slug} className="px-4 py-4 font-semibold">
-                      {product.name}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {sensorsPage.parameters.map((parameter) => (
-                  <tr key={parameter} className="border-t border-border">
-                    <td className="px-4 py-3 font-medium">{parameter}</td>
-                    {products.map((product) => {
-                      const included = isIncluded(parameter, product.parameters);
-                      return (
-                        <td
-                          key={product.slug}
-                          className="px-4 py-3 text-muted-foreground"
-                        >
-                          {included ? "Included" : "—"}
-                        </td>
-                      );
-                    })}
+          <Reveal y={28} scale={0.99} className="hidden md:block">
+            <div className="overflow-x-auto rounded-3xl border border-border bg-card shadow-[var(--shadow-soft)]">
+              <table className="min-w-full text-left text-sm">
+                <thead className="bg-secondary text-foreground">
+                  <tr>
+                    <th className="px-4 py-4 font-semibold">Parameter</th>
+                    {products.map((product) => (
+                      <th key={product.slug} className="px-4 py-4 font-semibold">
+                        {product.name}
+                      </th>
+                    ))}
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody>
+                  {sensorsPage.parameters.map((parameter) => (
+                    <tr key={parameter} className="border-t border-border">
+                      <td className="px-4 py-3 font-medium">{parameter}</td>
+                      {products.map((product) => {
+                        const included = isIncluded(parameter, product.parameters);
+                        return (
+                          <td
+                            key={product.slug}
+                            className="px-4 py-3 text-muted-foreground"
+                          >
+                            {included ? "Included" : "—"}
+                          </td>
+                        );
+                      })}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Reveal>
           <p className="mt-4 text-sm text-muted-foreground">
             Cells mark parameters commonly used by each Geotek product layer.
             Configurations vary by site and programme.

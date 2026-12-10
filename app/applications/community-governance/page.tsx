@@ -5,6 +5,7 @@ import { CommunityHero } from "@/components/applications/CommunityHero";
 import { ProductCardGrid } from "@/components/products/ProductCard";
 import { Container } from "@/components/ui/Container";
 import { MidCta } from "@/components/ui/MidCta";
+import { Reveal } from "@/components/ui/Reveal";
 import { SiteFrame } from "@/components/shell/SiteFrame";
 
 export const metadata = createPageMetadata({
@@ -28,7 +29,9 @@ export default function CommunityGovernancePage() {
 
       <section className="bg-background py-20">
         <Container>
-          <h2 className="text-3xl font-bold sm:text-4xl">Relevant monitoring systems</h2>
+          <Reveal>
+            <h2 className="text-3xl font-bold sm:text-4xl">Relevant monitoring systems</h2>
+          </Reveal>
           <ProductCardGrid items={related} />
         </Container>
       </section>

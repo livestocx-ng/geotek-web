@@ -1,6 +1,12 @@
+"use client";
+
 import { Image } from "@mantine/core";
+import { motion, useReducedMotion } from "motion/react";
 import { Container } from "@/components/ui/Container";
+import { Reveal, RevealItem } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+
+const ease = [0.22, 1, 0.36, 1] as const;
 
 const exploreSteps = [
   {
@@ -40,6 +46,8 @@ const deliverables = [
 ] as const;
 
 export function GroundwaterBody() {
+  const reduceMotion = useReducedMotion();
+
   return (
     <>
       <section className="relative isolate flex min-h-[320px] items-center overflow-hidden bg-[oklch(22%_0.04_55)] py-14 sm:min-h-[400px] sm:py-20 lg:py-24">
@@ -69,28 +77,32 @@ export function GroundwaterBody() {
           aria-hidden
         />
         <Container className="relative">
-          <h2 className="max-w-3xl text-balance text-2xl font-bold text-white sm:text-4xl">
-            Why groundwater intelligence?
-          </h2>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/85 sm:mt-5 sm:text-lg">
-            Communities depend on groundwater that is poorly mapped and increasingly
-            stressed by drought and heat. Without timely hydro-climatic data, drilling
-            fails and scarce reserves are put at risk.
-          </p>
-          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/70 sm:text-base">
-            Thirty to forty percent of community water infrastructures fail within a few
-            years from poor siting, missing hydro-climatic data, and no predictive
-            maintenance. That is a data and resilience gap, not only an engineering one.
-          </p>
+          <Reveal y={24}>
+            <h2 className="max-w-3xl text-balance text-2xl font-bold text-white sm:text-4xl">
+              Why groundwater intelligence?
+            </h2>
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/85 sm:mt-5 sm:text-lg">
+              Communities depend on groundwater that is poorly mapped and increasingly
+              stressed by drought and heat. Without timely hydro-climatic data, drilling
+              fails and scarce reserves are put at risk.
+            </p>
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/70 sm:text-base">
+              Thirty to forty percent of community water infrastructures fail within a few
+              years from poor siting, missing hydro-climatic data, and no predictive
+              maintenance. That is a data and resilience gap, not only an engineering one.
+            </p>
+          </Reveal>
         </Container>
       </section>
 
       <section className="bg-secondary py-14 sm:py-20 lg:py-24">
         <Container>
-          <SectionHeading
-            title="How survey intelligence works"
-            lede="Survey intelligence that starts with the ground, then adds climate and a clear report, turning a field VES/ERT table into layers, yield class, and drill guidance your team can share."
-          />
+          <Reveal>
+            <SectionHeading
+              title="How survey intelligence works"
+              lede="Survey intelligence that starts with the ground, then adds climate and a clear report, turning a field VES/ERT table into layers, yield class, and drill guidance your team can share."
+            />
+          </Reveal>
           <div className="mt-10 grid items-center gap-10 sm:mt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-16">
             <ol>
               {exploreSteps.map((step, index) => {
@@ -101,12 +113,20 @@ export function GroundwaterBody() {
                     className={isLast ? "relative" : "relative pb-8 sm:pb-10"}
                   >
                     {!isLast ? (
-                      <span
+                      <motion.span
                         aria-hidden
-                        className="absolute bottom-2 left-6 top-12 border-l-2 border-border sm:left-8 sm:top-14"
+                        className="absolute bottom-2 left-6 top-12 origin-top border-l-2 border-border sm:left-8 sm:top-14"
+                        initial={reduceMotion ? false : { scaleY: 0 }}
+                        whileInView={reduceMotion ? undefined : { scaleY: 1 }}
+                        viewport={{ once: true, amount: 0.4 }}
+                        transition={{
+                          duration: 0.7,
+                          delay: 0.15 + index * 0.12,
+                          ease,
+                        }}
                       />
                     ) : null}
-                    <div className="flex gap-4 sm:gap-6">
+                    <RevealItem index={index} className="flex gap-4 sm:gap-6">
                       <span className="w-12 shrink-0 text-center font-display text-4xl font-bold leading-none text-step-number sm:w-16 sm:text-5xl">
                         {step.number}
                       </span>
@@ -114,44 +134,49 @@ export function GroundwaterBody() {
                         <h3 className="text-lg font-semibold sm:text-2xl">{step.title}</h3>
                         <p className="mt-2 text-sm text-muted-foreground sm:text-base">{step.body}</p>
                       </div>
-                    </div>
+                    </RevealItem>
                   </li>
                 );
               })}
             </ol>
 
-            <figure className="overflow-hidden rounded-xl border border-border bg-card shadow-[var(--shadow-soft)]">
-              <div className="relative aspect-[4/3] w-full bg-secondary">
-                <Image
-                  src="/media/applications/groundwater/survey-intelligence.jpg"
-                  alt="Diagram of survey intelligence: VES/ERT table to interpreted layers to climate context and written report"
-                  fit="contain"
-                  w="100%"
-                  h="100%"
-                  className="absolute inset-0 size-full"
-                />
-              </div>
-              <figcaption className="border-t border-border px-5 py-4 text-sm text-muted-foreground">
-                Pipeline illustration. Layer depths, yield class, and drill
-                recommendations come from the resistivity engine; climate and report
-                agents explain those results. They do not overwrite them.
-              </figcaption>
-            </figure>
+            <Reveal delay={0.2} y={36} scale={0.98}>
+              <figure className="overflow-hidden rounded-xl border border-border bg-card shadow-[var(--shadow-soft)]">
+                <div className="relative aspect-[4/3] w-full bg-secondary">
+                  <Image
+                    src="/media/applications/groundwater/survey-intelligence.jpg"
+                    alt="Diagram of survey intelligence: VES/ERT table to interpreted layers to climate context and written report"
+                    fit="contain"
+                    w="100%"
+                    h="100%"
+                    className="absolute inset-0 size-full"
+                  />
+                </div>
+                <figcaption className="border-t border-border px-5 py-4 text-sm text-muted-foreground">
+                  Pipeline illustration. Layer depths, yield class, and drill
+                  recommendations come from the resistivity engine; climate and report
+                  agents explain those results. They do not overwrite them.
+                </figcaption>
+              </figure>
+            </Reveal>
           </div>
         </Container>
       </section>
 
       <section className="bg-background py-14 sm:py-20 lg:py-24">
         <Container>
-          <SectionHeading
-            title="What you get from a survey"
-            lede="Layers, climate context, and a written report, described clearly so agencies and crews can act on the same package."
-          />
+          <Reveal>
+            <SectionHeading
+              title="What you get from a survey"
+              lede="Layers, climate context, and a written report, described clearly so agencies and crews can act on the same package."
+            />
+          </Reveal>
           <div className="mt-10 grid items-center gap-10 sm:mt-14 lg:grid-cols-2 lg:gap-16">
             <ul>
               {deliverables.map((item, index) => (
-                <li
+                <RevealItem
                   key={item.title}
+                  index={index}
                   className={
                     index === deliverables.length - 1
                       ? "py-6 first:pt-0"
@@ -160,34 +185,36 @@ export function GroundwaterBody() {
                 >
                   <h3 className="text-lg font-semibold sm:text-xl">{item.title}</h3>
                   <p className="mt-2 text-base text-muted-foreground">{item.body}</p>
-                </li>
+                </RevealItem>
               ))}
             </ul>
 
-            <figure className="overflow-hidden rounded-xl border border-border bg-card shadow-[var(--shadow-soft)]">
-              <div className="relative aspect-[4/3] w-full bg-secondary">
-                <Image
-                  src="/media/applications/groundwater/survey-deliverables-ert-3d.png"
-                  alt="Illustrative 3D ERT resistivity volume with intersecting slices colored by log10 resistivity in ohm-metres"
-                  fit="contain"
-                  w="100%"
-                  h="100%"
-                  className="absolute inset-0 size-full"
-                />
-              </div>
-              <figcaption className="border-t border-border px-5 py-4 text-sm text-muted-foreground">
-                Illustrative 3D ERT resistivity volume. Layer values and drill guidance in a
-                Geotek survey come from the resistivity engine applied to your field
-                table, not from this example figure.
-              </figcaption>
-            </figure>
+            <Reveal delay={0.15} y={36} scale={0.98}>
+              <figure className="overflow-hidden rounded-xl border border-border bg-card shadow-[var(--shadow-soft)]">
+                <div className="relative aspect-[4/3] w-full bg-secondary">
+                  <Image
+                    src="/media/applications/groundwater/survey-deliverables-ert-3d.png"
+                    alt="Illustrative 3D ERT resistivity volume with intersecting slices colored by log10 resistivity in ohm-metres"
+                    fit="contain"
+                    w="100%"
+                    h="100%"
+                    className="absolute inset-0 size-full"
+                  />
+                </div>
+                <figcaption className="border-t border-border px-5 py-4 text-sm text-muted-foreground">
+                  Illustrative 3D ERT resistivity volume. Layer values and drill guidance in a
+                  Geotek survey come from the resistivity engine applied to your field
+                  table, not from this example figure.
+                </figcaption>
+              </figure>
+            </Reveal>
           </div>
         </Container>
       </section>
 
       <section className="bg-secondary py-14 sm:py-20 lg:py-24">
         <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-          <div>
+          <Reveal>
             <SectionHeading
               title="Authoritative survey numbers, assisted narrative"
               lede="Geotek combines a deterministic resistivity engine with optional AI writing. The engine interprets your VES/ERT table for basement settings; climate and report agents explain and communicate those results, they do not replace them."
@@ -200,24 +227,26 @@ export function GroundwaterBody() {
               Geotek Monitor after commissioning so every new point informs the next
               decision.
             </p>
-          </div>
+          </Reveal>
 
-          <figure className="overflow-hidden rounded-xl border border-border shadow-[var(--shadow-soft)]">
-            <div className="relative aspect-[16/10] w-full">
-              <Image
-                src="/media/applications/groundwater/borehole.jpeg"
-                alt="Field crew observing a truck-mounted borehole drilling rig in dry terrain"
-                fit="cover"
-                w="100%"
-                h="100%"
-                className="absolute inset-0 size-full"
-              />
-            </div>
-            <figcaption className="border-t border-border bg-card px-5 py-4 text-sm text-muted-foreground">
-              From interpreted layers and drill stations to the rig-survey intelligence
-              that crews and committees can trust.
-            </figcaption>
-          </figure>
+          <Reveal delay={0.15} y={36}>
+            <figure className="group overflow-hidden rounded-xl border border-border shadow-[var(--shadow-soft)]">
+              <div className="relative aspect-[16/10] w-full overflow-hidden">
+                <Image
+                  src="/media/applications/groundwater/borehole.jpeg"
+                  alt="Field crew observing a truck-mounted borehole drilling rig in dry terrain"
+                  fit="cover"
+                  w="100%"
+                  h="100%"
+                  className="absolute inset-0 size-full transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                />
+              </div>
+              <figcaption className="border-t border-border bg-card px-5 py-4 text-sm text-muted-foreground">
+                From interpreted layers and drill stations to the rig-survey intelligence
+                that crews and committees can trust.
+              </figcaption>
+            </figure>
+          </Reveal>
         </Container>
       </section>
     </>

@@ -5,6 +5,7 @@ import { GroundwaterHero } from "@/components/applications/GroundwaterHero";
 import { ProductCard } from "@/components/products/ProductCard";
 import { Container } from "@/components/ui/Container";
 import { MidCta } from "@/components/ui/MidCta";
+import { Reveal } from "@/components/ui/Reveal";
 import { SiteFrame } from "@/components/shell/SiteFrame";
 
 export const metadata = createPageMetadata({
@@ -28,16 +29,16 @@ export default function GroundwaterExplorationPage() {
 
       <section className="bg-background py-20">
         <Container className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between lg:gap-16">
-          <div className="max-w-xl shrink-0 lg:max-w-md xl:max-w-xl">
+          <Reveal className="max-w-xl shrink-0 lg:max-w-md xl:max-w-xl">
             <h2 className="text-3xl font-bold sm:text-4xl">Relevant monitoring systems</h2>
             <p className="mt-5 text-base leading-relaxed text-muted-foreground">
               Survey outputs feed Geotek Monitor after commissioning so layers, yield
               class, and drill guidance stay connected to the infrastructure you build next.
             </p>
-          </div>
+          </Reveal>
           <div className="min-w-0 w-full lg:max-w-xl xl:max-w-2xl">
-            {related.map((product) => (
-              <ProductCard key={product.slug} product={product} />
+            {related.map((product, index) => (
+              <ProductCard key={product.slug} product={product} index={index} />
             ))}
           </div>
         </Container>

@@ -1,5 +1,6 @@
 import { Image } from "@mantine/core";
 import { Container } from "@/components/ui/Container";
+import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { cn } from "@/lib/cn";
 
@@ -39,10 +40,12 @@ export function CommunityBody() {
     <>
       <section className="bg-secondary py-14 sm:py-20 lg:py-24">
         <Container>
-          <SectionHeading
-            title="Why community integration?"
-            lede="Donor-driven systems collapse when external support ends. Local committees, women and youth technicians, and formal MoUs with state agencies keep Geotek Monitor owned where water is used."
-          />
+          <Reveal>
+            <SectionHeading
+              title="Why community integration?"
+              lede="Donor-driven systems collapse when external support ends. Local committees, women and youth technicians, and formal MoUs with state agencies keep Geotek Monitor owned where water is used."
+            />
+          </Reveal>
         </Container>
       </section>
 
@@ -51,8 +54,9 @@ export function CommunityBody() {
           {roles.map((role, index) => {
             const imageFirst = index % 2 === 0;
             return (
-              <article
+              <Reveal
                 key={role.index}
+                delay={0.05}
                 className={cn(
                   "grid items-center gap-8 py-10 sm:gap-10 sm:py-14 lg:grid-cols-2 lg:gap-16 lg:py-20",
                   index > 0 && "border-t border-border",
@@ -60,7 +64,7 @@ export function CommunityBody() {
               >
                 <figure
                   className={cn(
-                    "relative aspect-[5/4] w-full overflow-hidden rounded-xl bg-secondary",
+                    "group relative aspect-[5/4] w-full overflow-hidden rounded-xl bg-secondary",
                     !imageFirst && "lg:order-last",
                   )}
                 >
@@ -70,7 +74,7 @@ export function CommunityBody() {
                     fit="cover"
                     w="100%"
                     h="100%"
-                    className="absolute inset-0 size-full"
+                    className="absolute inset-0 size-full transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                   />
                 </figure>
 
@@ -85,7 +89,7 @@ export function CommunityBody() {
                     {role.body}
                   </p>
                 </div>
-              </article>
+              </Reveal>
             );
           })}
         </Container>
@@ -118,16 +122,18 @@ export function CommunityBody() {
           aria-hidden
         />
         <Container className="relative z-10">
-          <h2 className="max-w-3xl text-balance font-display text-2xl font-bold text-white sm:text-4xl">
-            Owned where water is used
-          </h2>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/80 sm:mt-5 sm:text-lg">
-            Committees, technicians, and formal MoUs keep monitoring accountable to
-            the communities that depend on every water point.
-          </p>
-          <span className="sr-only">
-            Children gathering at a rural water well in Nigeria
-          </span>
+          <Reveal y={24}>
+            <h2 className="max-w-3xl text-balance font-display text-2xl font-bold text-white sm:text-4xl">
+              Owned where water is used
+            </h2>
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/80 sm:mt-5 sm:text-lg">
+              Committees, technicians, and formal MoUs keep monitoring accountable to
+              the communities that depend on every water point.
+            </p>
+            <span className="sr-only">
+              Children gathering at a rural water well in Nigeria
+            </span>
+          </Reveal>
         </Container>
       </section>
     </>

@@ -357,3 +357,60 @@ video {
     animation: none;
   }
 }
+
+@keyframes ocean-drift {
+  0%,
+  100% {
+    background-position: 0% 40%;
+  }
+  50% {
+    background-position: 100% 60%;
+  }
+}
+
+.setup-cta-gradient {
+  background-image: var(--gradient-ocean);
+  background-size: 220% 220%;
+  animation: ocean-drift 16s ease-in-out infinite;
+}
+
+@keyframes status-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, oklch(70% 0.15 155) 35%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 6px color-mix(in oklab, oklch(70% 0.15 155) 0%, transparent);
+  }
+}
+
+.monitor-status-pulse {
+  animation: status-pulse 2.4s ease-out infinite;
+}
+
+@keyframes metric-shimmer {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.72;
+  }
+}
+
+.monitor-metric-live {
+  animation: metric-shimmer 3.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .setup-cta-gradient,
+  .monitor-status-pulse,
+  .monitor-metric-live {
+    animation: none;
+  }
+
+  .setup-cta-gradient {
+    background-size: auto;
+    background-position: center;
+  }
+}

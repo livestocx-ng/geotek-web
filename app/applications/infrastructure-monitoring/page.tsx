@@ -5,6 +5,7 @@ import { InfrastructureHero } from "@/components/applications/InfrastructureHero
 import { ProductCardGrid } from "@/components/products/ProductCard";
 import { Container } from "@/components/ui/Container";
 import { MidCta } from "@/components/ui/MidCta";
+import { Reveal } from "@/components/ui/Reveal";
 import { SiteFrame } from "@/components/shell/SiteFrame";
 
 export const metadata = createPageMetadata({
@@ -28,11 +29,13 @@ export default function InfrastructureMonitoringPage() {
 
       <section className="bg-secondary py-20">
         <Container>
-          <h2 className="text-3xl font-bold sm:text-4xl">Systems that power this</h2>
-          <p className="mt-5 max-w-3xl text-base leading-relaxed text-muted-foreground">
-            Instrument the point, forecast stress before failure, and commission assets
-            already streaming into Geotek Monitor.
-          </p>
+          <Reveal>
+            <h2 className="text-3xl font-bold sm:text-4xl">Systems that power this</h2>
+            <p className="mt-5 max-w-3xl text-base leading-relaxed text-muted-foreground">
+              Instrument the point, forecast stress before failure, and commission assets
+              already streaming into Geotek Monitor.
+            </p>
+          </Reveal>
           <ProductCardGrid items={related} />
         </Container>
       </section>

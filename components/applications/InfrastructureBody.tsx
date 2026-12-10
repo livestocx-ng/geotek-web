@@ -1,5 +1,6 @@
 import { Image } from "@mantine/core";
 import { Container } from "@/components/ui/Container";
+import { Reveal, RevealItem } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 const signals = [
@@ -86,16 +87,19 @@ export function InfrastructureBody() {
     <>
       <section className="bg-secondary py-14 sm:py-20 lg:py-24">
         <Container>
-          <SectionHeading
-            title="What we watch"
-            lede="Thirty to forty percent of community water infrastructures fail within a few years due to poor siting and lack of monitoring. Real-time telemetry lets crews act before outages and contamination spread."
-          />
+          <Reveal>
+            <SectionHeading
+              title="What we watch"
+              lede="Thirty to forty percent of community water infrastructures fail within a few years due to poor siting and lack of monitoring. Real-time telemetry lets crews act before outages and contamination spread."
+            />
+          </Reveal>
           <ul className="mt-10 grid grid-cols-1 gap-8 sm:mt-14 sm:grid-cols-2 md:grid-cols-5 md:gap-x-0 md:gap-y-10">
             {signals.map((signal, index) => {
               const Icon = signal.icon;
               return (
-                <li
+                <RevealItem
                   key={signal.label}
+                  index={index}
                   className={
                     index === 0
                       ? "md:pr-6"
@@ -111,7 +115,7 @@ export function InfrastructureBody() {
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                     {signal.meaning}
                   </p>
-                </li>
+                </RevealItem>
               );
             })}
           </ul>
@@ -120,14 +124,16 @@ export function InfrastructureBody() {
 
       <section className="bg-background py-14 sm:py-20 lg:py-24">
         <Container>
-          <SectionHeading
-            title="Where kits go"
-            lede="Deploy the same monitoring stack across boreholes, remote links, and community water systems."
-          />
+          <Reveal>
+            <SectionHeading
+              title="Where kits go"
+              lede="Deploy the same monitoring stack across boreholes, remote links, and community water systems."
+            />
+          </Reveal>
           <ul className="mt-10 grid gap-8 sm:mt-14 sm:gap-10 md:grid-cols-3 md:gap-6">
-            {assets.map((asset) => (
-              <li key={asset.title}>
-                <figure>
+            {assets.map((asset, index) => (
+              <RevealItem key={asset.title} index={index}>
+                <figure className="group">
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-secondary">
                     <Image
                       src={asset.src}
@@ -135,7 +141,7 @@ export function InfrastructureBody() {
                       fit="cover"
                       w="100%"
                       h="100%"
-                      className="absolute inset-0 size-full"
+                      className="absolute inset-0 size-full transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                     />
                   </div>
                   <figcaption className="mt-4">
@@ -145,7 +151,7 @@ export function InfrastructureBody() {
                     </p>
                   </figcaption>
                 </figure>
-              </li>
+              </RevealItem>
             ))}
           </ul>
         </Container>
@@ -153,7 +159,7 @@ export function InfrastructureBody() {
 
       <section className="bg-[#071d29] py-14 text-primary-foreground sm:py-20 lg:py-24">
         <Container className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.15fr)] lg:gap-16">
-          <div>
+          <Reveal>
             <h2 className="text-balance text-2xl font-bold text-white sm:text-4xl">
               From telemetry to action
             </h2>
@@ -164,8 +170,9 @@ export function InfrastructureBody() {
 
             <ol className="mt-8 flex flex-col gap-6 md:mt-10 md:flex-row md:items-stretch md:gap-0">
               {stages.map((stage, index) => (
-                <li
+                <RevealItem
                   key={stage.title}
+                  index={index}
                   className={
                     index === 0
                       ? "md:pr-6"
@@ -176,42 +183,46 @@ export function InfrastructureBody() {
                     {stage.title}
                   </p>
                   <p className="mt-3 text-sm leading-relaxed text-white/70">{stage.body}</p>
-                </li>
+                </RevealItem>
               ))}
             </ol>
-          </div>
+          </Reveal>
 
-          <figure className="overflow-hidden rounded-xl border border-white/10 bg-white shadow-[var(--shadow-soft)]">
-            <div className="relative aspect-[5/2] w-full">
-              <Image
-                src="/media/applications/infrastructure/flow-rate-analysis.jpg"
-                alt="Flow rate analysis chart for Plateau Borehole 146 from Geotek Monitor"
-                fit="contain"
-                w="100%"
-                h="100%"
-                className="absolute inset-0 size-full"
-              />
-            </div>
-          </figure>
+          <Reveal delay={0.15} y={36} scale={0.98}>
+            <figure className="overflow-hidden rounded-xl border border-white/10 bg-white shadow-[var(--shadow-soft)]">
+              <div className="relative aspect-[5/2] w-full">
+                <Image
+                  src="/media/applications/infrastructure/flow-rate-analysis.jpg"
+                  alt="Flow rate analysis chart for Plateau Borehole 146 from Geotek Monitor"
+                  fit="contain"
+                  w="100%"
+                  h="100%"
+                  className="absolute inset-0 size-full"
+                />
+              </div>
+            </figure>
+          </Reveal>
         </Container>
       </section>
 
       <section className="bg-background py-14 sm:py-20 lg:py-24">
         <Container>
-          <SectionHeading
-            title="What changes"
-            lede="Pilot results show monitoring turns invisible assets into a network crews and agencies can keep online."
-          />
+          <Reveal>
+            <SectionHeading
+              title="What changes"
+              lede="Pilot results show monitoring turns invisible assets into a network crews and agencies can keep online."
+            />
+          </Reveal>
           <ul className="mt-10 grid gap-8 border-t border-border pt-10 sm:mt-14 sm:gap-10 sm:pt-12 md:grid-cols-3 md:gap-8">
-            {outcomes.map((outcome) => (
-              <li key={outcome.label}>
+            {outcomes.map((outcome, index) => (
+              <RevealItem key={outcome.label} index={index}>
                 <p className="font-display text-3xl font-bold tracking-tight text-foreground sm:text-5xl">
                   {outcome.value}
                 </p>
                 <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">
                   {outcome.label}
                 </p>
-              </li>
+              </RevealItem>
             ))}
           </ul>
         </Container>

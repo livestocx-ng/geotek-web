@@ -1,25 +1,46 @@
+"use client";
+
+import { motion, useReducedMotion } from "motion/react";
 import { home } from "@/content/site";
 import { Container } from "@/components/ui/Container";
+import { Reveal, RevealItem } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
+const ease = [0.22, 1, 0.36, 1] as const;
+
 export function Steps() {
+  const reduceMotion = useReducedMotion();
+
   return (
     <section className="bg-secondary py-14 sm:py-20 lg:py-24">
       <Container>
-        <SectionHeading title={home.steps.title} />
+        <Reveal>
+          <SectionHeading title={home.steps.title} />
+        </Reveal>
         <div className="mt-10 grid items-center gap-10 sm:mt-14 lg:grid-cols-[minmax(0,1fr)_45%] lg:items-center lg:gap-12">
           <ol>
             {home.steps.items.map((step, index) => {
               const isLast = index === home.steps.items.length - 1;
               return (
-                <li key={step.number} className={isLast ? "relative" : "relative pb-8 sm:pb-10"}>
+                <li
+                  key={step.number}
+                  className={isLast ? "relative" : "relative pb-8 sm:pb-10"}
+                >
                   {!isLast ? (
-                    <span
+                    <motion.span
                       aria-hidden
-                      className="absolute bottom-2 left-6 top-12 border-l-2 border-border sm:left-8 sm:top-14"
+                      className="absolute bottom-2 left-6 top-12 origin-top border-l-2 border-border sm:left-8 sm:top-14"
+                      initial={reduceMotion ? false : { scaleY: 0 }}
+                      whileInView={reduceMotion ? undefined : { scaleY: 1 }}
+                      viewport={{ once: true, amount: 0.4 }}
+                      transition={{
+                        duration: 0.7,
+                        delay: 0.15 + index * 0.12,
+                        ease,
+                      }}
                     />
                   ) : null}
-                  <div className="flex gap-4 sm:gap-6">
+                  <RevealItem index={index} className="flex gap-4 sm:gap-6">
                     <span className="w-12 shrink-0 text-center font-display text-4xl font-bold leading-none text-step-number sm:w-16 sm:text-5xl">
                       {step.number}
                     </span>
@@ -27,13 +48,15 @@ export function Steps() {
                       <h3 className="text-lg font-semibold sm:text-2xl">{step.title}</h3>
                       <p className="mt-2 text-sm text-muted-foreground sm:text-base">{step.body}</p>
                     </div>
-                  </div>
+                  </RevealItem>
                 </li>
               );
             })}
           </ol>
 
-          <MonitorPreview caption={home.steps.caption} />
+          <Reveal delay={0.2} y={36}>
+            <MonitorPreview caption={home.steps.caption} />
+          </Reveal>
         </div>
       </Container>
     </section>
@@ -55,6 +78,8 @@ const facts = [
 ] as const;
 
 function MonitorPreview({ caption }: { caption: string }) {
+  const reduceMotion = useReducedMotion();
+
   return (
     <div className="w-full overflow-hidden rounded-xl border border-border bg-card shadow-[var(--shadow-soft)]">
       <div className="flex items-center gap-1.5 border-b border-border bg-secondary px-3 py-2">
@@ -67,25 +92,42 @@ function MonitorPreview({ caption }: { caption: string }) {
       <div className="px-3.5 py-3.5">
         <div className="flex items-start justify-between gap-2">
           <p className="text-sm font-semibold tracking-tight">Borehole · Plateau State</p>
-          <span className="shrink-0 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold tracking-[0.08em] text-emerald-700">
+          <span className="monitor-status-pulse shrink-0 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold tracking-[0.08em] text-emerald-700">
             OPTIMAL
           </span>
         </div>
 
         <dl className="mt-3 grid grid-cols-3 gap-1">
-          {metrics.map((metric) => (
-            <div key={metric.label} className="text-center">
+          {metrics.map((metric, index) => (
+            <motion.div
+              key={metric.label}
+              className="text-center"
+              initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+              whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.6 }}
+              transition={{ duration: 0.45, delay: 0.2 + index * 0.08, ease }}
+            >
               <dt className="text-[11px] text-muted-foreground">{metric.label}</dt>
-              <dd className={`mt-0.5 font-display text-lg font-semibold tabular-nums ${metric.tone}`}>
+              <dd
+                className={`monitor-metric-live mt-0.5 font-display text-lg font-semibold tabular-nums ${metric.tone}`}
+                style={{ animationDelay: `${index * 0.4}s` }}
+              >
                 {metric.value}
               </dd>
-            </div>
+            </motion.div>
           ))}
         </dl>
 
         <dl className="mt-3 grid gap-x-3 gap-y-1.5">
-          {facts.map((fact) => (
-            <div key={fact.label} className="flex items-center justify-between gap-3 text-xs">
+          {facts.map((fact, index) => (
+            <motion.div
+              key={fact.label}
+              className="flex items-center justify-between gap-3 text-xs"
+              initial={reduceMotion ? false : { opacity: 0, x: 8 }}
+              whileInView={reduceMotion ? undefined : { opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.6 }}
+              transition={{ duration: 0.4, delay: 0.35 + index * 0.06, ease }}
+            >
               <dt className="text-muted-foreground">{fact.label}</dt>
               <dd className="font-semibold tabular-nums text-foreground">
                 {"pill" in fact && fact.pill ? (
@@ -96,7 +138,7 @@ function MonitorPreview({ caption }: { caption: string }) {
                   fact.value
                 )}
               </dd>
-            </div>
+            </motion.div>
           ))}
         </dl>
 

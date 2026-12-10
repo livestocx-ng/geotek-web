@@ -5,6 +5,7 @@ import { Image } from "@mantine/core";
 import { cases } from "@/content/site";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
+import { Reveal } from "@/components/ui/Reveal";
 import { cn } from "@/lib/cn";
 
 export function CasesList() {
@@ -50,10 +51,10 @@ export function CasesList() {
           const gallery = "gallery" in item ? item.gallery : undefined;
 
           return (
-            <div key={item.slug} className="flex flex-col gap-0">
+            <Reveal key={item.slug} className="flex flex-col gap-0" y={32}>
               <article
                 id={item.slug}
-                className="scroll-mt-24 grid items-center gap-6 sm:scroll-mt-28 sm:gap-8 lg:grid-cols-2 lg:gap-14"
+                className="group scroll-mt-24 grid items-center gap-6 sm:scroll-mt-28 sm:gap-8 lg:grid-cols-2 lg:gap-14"
               >
                 <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-border shadow-[var(--shadow-soft)]">
                   <Image
@@ -62,7 +63,7 @@ export function CasesList() {
                     fit="cover"
                     w="100%"
                     h="100%"
-                    className="absolute inset-0 size-full"
+                    className="absolute inset-0 size-full transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                   />
                 </div>
 
@@ -171,7 +172,7 @@ export function CasesList() {
                   </ButtonLink>
                 ) : null}
               </div>
-            </div>
+            </Reveal>
           );
         })}
       </Container>
